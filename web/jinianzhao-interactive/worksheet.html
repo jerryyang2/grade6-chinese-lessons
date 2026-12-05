@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十一、紀念照 — 課堂學習單</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --ink: #1C1A17;
+      --muted: #5C554B;
+      --accent: #C83E2B;
+      --line: #C9BFA9;
+      --card: #FFFDF8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #E8E0D2;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 14mm 15mm;
+      box-shadow: 0 8px 24px rgba(28, 26, 23, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin: 2px 0 8px;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row span {
+      border-bottom: 1px solid var(--ink);
+      min-width: 90px;
+      display: inline-block;
+      margin-left: 4px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 14px 0 8px;
+      padding: 4px 10px;
+      background: var(--paper);
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--paper);
+      font-weight: 700;
+      text-align: center;
+    }
+    .vocab-word { font-weight: 700; white-space: nowrap; }
+    .blank-line {
+      border-bottom: 1px dashed var(--muted);
+      height: 22px;
+      margin: 4px 0;
+    }
+    .q-block {
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 14px;
+      padding-left: 12px;
+    }
+    .answer-page {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--accent);
+    }
+    .hidden { display: none; }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12.5px; }
+      .toolbar { display: none; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .answer-page {
+        page-break-before: always;
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+      .answer-page.hidden { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← 返回互動學習網</a>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="toggle-ans" type="button">顯示／隱藏教師解答</button>
+      <button class="btn primary" type="button" onclick="window.print()">列印／另存 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="kicker">國小六年級國語・課文學習單</div>
+      <h1>十一、紀念照（向田邦子／張秋明譯）</h1>
+      <div class="meta-row">
+        班級：<span></span> 座號：<span></span> 姓名：<span></span> 日期：<span></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、重點語詞十詞精練（請將代號填入正確的語詞解釋中）</h2>
+      <p style="margin:4px 0 8px; color:var(--muted); font-size:13px;">
+        詞庫：<strong>A. 勾肩搭背</strong>　<strong>B. 隆重</strong>　<strong>C. 翻箱倒櫃</strong>　<strong>D. 熱鍋上的螞蟻</strong>　<strong>E. 央求</strong>　<strong>F. 厲聲斥責</strong>　<strong>G. 打圓場</strong>　<strong>H. 板著</strong>　<strong>I. 定格</strong>　<strong>J. 牽絆</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">代號</th>
+            <th style="width:82%">語詞解釋與課文語境</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>(　　)</td><td>翻遍箱子和櫃子，徹底搜尋（課文：母親找出正式和服）。</td></tr>
+          <tr><td>(　　)</td><td>用手勾住肩膀或搭在背上，形容親密、隨興的姿態。</td></tr>
+          <tr><td>(　　)</td><td>嚴肅、盛大且講究禮數（課文：從前拍照是這般正式的事）。</td></tr>
+          <tr><td>(　　)</td><td>比喻心裡焦急萬分、坐立不安（課文：青春痘冒出時的我）。</td></tr>
+          <tr><td>(　　)</td><td>懇切請求、哀求（課文：我請母親幫忙塗藥）。</td></tr>
+          <tr><td>(　　)</td><td>用嚴厲的聲音大聲責備（課文：父親斥責不斷照鏡子的我）。</td></tr>
+          <tr><td>(　　)</td><td>在爭執或尷尬時從中調解緩和氣氛（課文：母親私下安慰我）。</td></tr>
+          <tr><td>(　　)</td><td>臉色嚴肅、不苟言笑（課文：父親站在玄關中央的模樣）。</td></tr>
+          <tr><td>(　　)</td><td>畫面、動作停止並固定在某一瞬間（課文：鎂光閃爍後的相片）。</td></tr>
+          <tr><td>(　　)</td><td>情感上的維繫與掛念（課文：泛黃相片留下的親情回憶）。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>二、課文人物與鏡頭細節整理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">人物</th>
+            <th style="width:42%">拍照前後的動作與神情</th>
+            <th style="width:40%">背後的性格或情感</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vocab-word">父親</td>
+            <td>斥責照鏡子的作者；雙手抱胸、板著臉孔站在玄關中央；怒目瞪向發笑的弟弟。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">母親</td>
+            <td>翻箱倒櫃找家徽和服；替作者打圓場並答應請師傅修底片；替摔跤的小妹擦淚擤鼻涕。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">作者與弟弟</td>
+            <td>作者為鼻頭青春痘焦急照鏡；弟弟被攝影師滑稽模樣逗笑，用袖口捂嘴、雙手握拳忍笑。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、閱讀理解與生活思考</h2>
+      <div class="q-block">
+        <div class="q-title">1. （　）作者為什麼在文章開頭先寫「現在的人拍紀念照喜歡勾肩搭背」，再寫從前拍照的經驗？</div>
+        <div class="opts">
+          <div>(A) 證明現代人比較不會拍照</div>
+          <div>(B) 用今昔對比凸顯當年拍照的隆重與嚴肅</div>
+          <div>(C) 批評從前的人都不愛笑</div>
+          <div>(D) 介紹日本和服的穿著方式</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">2. （　）相片裡「弟弟的雙手依然緊緊握拳」，這句話讓多年後的作者感受到什麼？</div>
+        <div class="opts">
+          <div>(A) 弟弟當時其實很生氣</div>
+          <div>(B) 當年又緊張又好笑的家人記憶被真實定格下來</div>
+          <div>(C) 攝影師的技術不夠專業</div>
+          <div>(D) 弟弟不想和家人一起拍照</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">3. 簡答題：如果請你從家人手機裡挑一張最有故事的照片，你會選哪一張？當時發生了什麼趣事或暖心的小插曲？（請寫 2～3 句）</div>
+        <div class="blank-line"></div>
+        <div class="blank-line"></div>
+        <div class="blank-line"></div>
+      </div>
+    </section>
+
+    <section class="answer-page hidden" id="ans-sec">
+      <h2>教師參考解答（第二頁）</h2>
+      <p><strong>一、重點語詞十詞精練：</strong></p>
+      <p>1. <strong>C</strong>（翻箱倒櫃）　2. <strong>A</strong>（勾肩搭背）　3. <strong>B</strong>（隆重）　4. <strong>D</strong>（熱鍋上的螞蟻）　5. <strong>E</strong>（央求）</p>
+      <p>6. <strong>F</strong>（厲聲斥責）　7. <strong>G</strong>（打圓場）　8. <strong>H</strong>（板著）　9. <strong>I</strong>（定格）　10. <strong>J</strong>（牽絆）</p>
+      <p><strong>二、課文人物與鏡頭細節整理（參考方向）：</strong></p>
+      <ul>
+        <li><strong>父親：</strong>重視家規與儀式感，外表威嚴，但願意主動召集全家拍紀念照，表現出對家庭的重視。</li>
+        <li><strong>母親：</strong>細心體貼、善於調解氣氛，既顧及父親的威嚴，也照顧到孩子愛美與受傷的情緒。</li>
+        <li><strong>作者與弟弟：</strong>展現孩子的純真與真實反應——愛漂亮的小煩惱與忍不住想笑的童趣。</li>
+      </ul>
+      <p><strong>三、閱讀理解與生活思考：</strong></p>
+      <p>1. <strong>(B)</strong>　2. <strong>(B)</strong></p>
+      <p>3. <strong>簡答參考：</strong>能具體說出照片的人物、場景與當時的小插曲（如笑場、狼狽或溫馨的互動），語意完整即可。</p>
+    </section>
+  </main>
+
+  <script>
+    const ansSec = document.getElementById('ans-sec');
+    document.getElementById('toggle-ans').addEventListener('click', () => {
+      ansSec.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

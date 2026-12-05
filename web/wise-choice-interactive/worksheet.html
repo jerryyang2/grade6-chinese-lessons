@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第七課〈明智的抉擇〉課堂學習單</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #1C1A17; background: #F6F1E7; line-height: 1.6; }
+    .toolbar { max-width: 820px; margin: 16px auto 0; display: flex; justify-content: space-between; gap: 10px; padding: 0 12px; }
+    .btn { background: #FFFDF8; border: 1.5px solid #1C1A17; border-radius: 6px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; color: #1C1A17; }
+    .btn.primary { background: #C83E2B; color: #FFF; border-color: #C83E2B; }
+    .sheet { max-width: 820px; margin: 14px auto 32px; background: #FFF; border: 1.5px solid #1C1A17; padding: 28px 32px; }
+    .head { border-bottom: 2px solid #1C1A17; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+    .head h1 { font-size: 1.45rem; }
+    .meta { font-size: 0.95rem; }
+    h2 { font-size: 1.08rem; background: #F6F1E7; border-left: 5px solid #C83E2B; padding: 6px 12px; margin: 18px 0 10px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 0.94rem; }
+    th, td { border: 1px solid #1C1A17; padding: 7px 10px; text-align: left; }
+    th { background: #F6F1E7; }
+    .write-box { border: 1px dashed #5E584F; min-height: 58px; padding: 8px 12px; margin: 8px 0 14px; }
+    .q-item { margin-bottom: 12px; font-size: 0.96rem; }
+    .answer-page { page-break-before: always; border-top: 2px dashed #C83E2B; margin-top: 28px; padding-top: 20px; }
+    .hidden { display: none; }
+    @media print {
+      body { background: #FFF; }
+      .toolbar { display: none; }
+      .sheet { border: none; margin: 0; padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← 返回互動學習網</a>
+    <div>
+      <button class="btn" id="toggle-ans">隱藏教師解答</button>
+      <button class="btn primary" onclick="window.print()">列印／另存 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="head">
+      <div>
+        <div style="font-size:0.85rem; color:#C83E2B; font-weight:700;">國小六年級國語 · 課堂學習單</div>
+        <h1>第七課《明智的抉擇》王溢嘉</h1>
+      </div>
+      <div class="meta">班級：______　座號：____　姓名：____________</div>
+    </div>
+
+    <h2>一、十個重點語詞檢核（寫出詞義或造句）</h2>
+    <table>
+      <tr><th style="width:22%">語詞</th><th style="width:28%">我的解釋</th><th style="width:22%">語詞</th><th style="width:28%">我的解釋</th></tr>
+      <tr><td>01. 多采多姿</td><td></td><td>06. 意味深長</td><td></td></tr>
+      <tr><td>02. 勞心費力</td><td></td><td>07. 才情</td><td></td></tr>
+      <tr><td>03. 興高采烈</td><td></td><td>08. 一簇</td><td></td></tr>
+      <tr><td>04. 步履蹣跚</td><td></td><td>09. 貪多嚼不爛</td><td></td></tr>
+      <tr><td>05. 疑慮</td><td></td><td>10. 輕重緩急</td><td></td></tr>
+    </table>
+
+    <h2>二、生活比喻對照表（依課文內容填入關鍵詞）</h2>
+    <table>
+      <tr><th>課文比喻</th><th>比喻對象 A</th><th>代表的人生意義</th><th>解決／應對方法</th></tr>
+      <tr><td>廚房燒開水</td><td>水壺裡的水</td><td>（1）________________</td><td>把水倒掉一半（減少目標的量）</td></tr>
+      <tr><td>廚房燒開水</td><td>有限的柴火</td><td>（2）________________</td><td>無法增加時，只能先減量</td></tr>
+      <tr><td>養盆栽（花大而美）</td><td>不大理想的花苞</td><td>次要或分散養分的目標</td><td>（3）________________</td></tr>
+      <tr><td>養盆栽（一簇繁花）</td><td>多餘的雜枝</td><td>占據空間的無關干擾</td><td>（4）________________</td></tr>
+    </table>
+
+    <h2>三、閱讀理解與生活應用</h2>
+    <div class="q-item">1.（　）下列哪一項最符合課文「當無法兼顧目標完成的質與量時」的正確做法？<br>A. 先犧牲「品質」，保留所有數量　B. 先犧牲「量」，維持或提高「品質」　C. 全部放棄　D. 熬夜硬撐</div>
+    <div class="q-item">2. 寫寫看：這學期你最想完成的 2 個核心目標是什麼？如果時間不夠，你會選擇暫時先放下哪一件事？</div>
+    <div class="write-box"></div>
+
+    <section class="answer-page" id="ans-sec">
+      <h2>教師參考解答（供核對用）</h2>
+      <p style="font-size:0.92rem; margin-bottom:8px;"><strong>一、十個重點語詞：</strong>01. 豐富多樣充滿色彩　02. 耗費心思與體力　03. 興致高昂情緒熱烈　04. 走路緩慢搖擺不穩（蹣 ㄇㄢˊ）　05. 心中的懷疑與顧慮　06. 含義深遠耐人尋味　07. 才華與性情能力　08. 聚集在一起的一叢（簇 ㄘㄨˋ）　09. 貪圖太多反而無法消化吸收　10. 事情的重要與急迫順序。</p>
+      <p style="font-size:0.92rem; margin-bottom:8px;"><strong>二、比喻對照：</strong>（1）追求目標的數量　（2）每個人有限的時間與才情　（3）摘除不大理想的花苞　（4）適時修剪雜枝。</p>
+      <p style="font-size:0.92rem;"><strong>三、閱讀理解：</strong>1. B　2. 略（能依「輕重緩急」具體說出保留與取捨的原因即可）。</p>
+    </section>
+  </main>
+  <script>
+    const btn = document.getElementById("toggle-ans");
+    const sec = document.getElementById("ans-sec");
+    btn.addEventListener("click", () => {
+      const h = sec.classList.toggle("hidden");
+      btn.textContent = h ? "顯示教師解答" : "隱藏教師解答";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>少年筆耕（亞米契斯）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7; --card: #FFFDF8; --fg: #1C1A17; --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16); --accent: #C83E2B; --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43; --ok-soft: rgba(31, 110, 67, 0.11); --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg); font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65; min-height: 100vh;
+    }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .hero {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;
+    }
+    .hero-tag { font-size: 0.88rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.2; letter-spacing: 0.04em; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 6px;
+      padding: 8px 14px; font-size: 0.9rem; font-weight: 700;
+    }
+    .stat-pill span { color: var(--accent); }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; font-size: 1rem; font-weight: 700; text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tab-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .tab-btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before { content: ""; width: 8px; height: 22px; background: var(--accent); display: inline-block; }
+
+    .reading-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .reading-grid { grid-template-columns: 1fr; } }
+    .text-passage {
+      font-size: 1.05rem; line-height: 1.98; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vocab-token {
+      background: #FFF; border: 1.5px solid var(--fg); border-radius: 5px;
+      padding: 1px 7px; margin: 0 2px; font-size: inherit; font-weight: 700;
+      display: inline-block; line-height: 1.45;
+    }
+    .vocab-token:hover { border-color: var(--accent); color: var(--accent); }
+    .vocab-token[aria-pressed="true"] { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .detail-box { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; align-self: start; }
+    .detail-word { font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+    .detail-badge { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border: 1px solid var(--fg); border-radius: 4px; }
+    .detail-mean { font-size: 1.12rem; font-weight: 700; }
+    .detail-note { font-size: 0.98rem; color: var(--muted); background: var(--bg); padding: 12px 14px; border-radius: 6px; border: 1px dashed var(--line); }
+
+    .stage-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+    .mood-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .mood-card {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: 6px; padding: 16px;
+    }
+    .mood-card.hot { border-color: var(--accent); background: var(--accent-soft); }
+    .step-list { display: flex; flex-direction: column; gap: 8px; }
+    .stage-step-btn {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.96rem;
+    }
+    .stage-step-btn[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .stage-nav { display: flex; gap: 10px; margin-top: 12px; }
+    .toggle-btn { background: var(--card); border: 1.5px solid var(--fg); border-radius: 6px; padding: 8px 16px; font-size: 0.95rem; font-weight: 700; }
+    .primary-btn { background: var(--accent); color: #FFF; border: none; border-radius: 6px; padding: 10px 18px; font-size: 0.98rem; font-weight: 700; }
+    .primary-btn:disabled, .toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .struct-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .struct-tabs { grid-template-columns: 1fr; } }
+    .el-btn { background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 10px; text-align: center; font-weight: 700; }
+    .el-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .struct-detail { padding: 18px 20px; background: var(--bg); border-left: 4px solid var(--accent); border-radius: 4px; font-size: 1.05rem; }
+
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 10px; }
+    .opt-btn { text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 14px 18px; font-size: 1.02rem; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--fg); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--warn-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback-box { margin-top: 16px; padding: 16px 18px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+    .score-summary { text-align: center; padding: 28px 16px; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 第十二課互動學習網</div>
+        <h1>《少年筆耕》亞米契斯</h1>
+        <p class="hero-sub">點擊課文重點詞語、追蹤敘里奧與爸爸的心境轉折，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文精讀與詞語</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-stage" id="tab-stage">2. 父子心境追蹤儀</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 伏筆與細節拆解</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精選段落（點擊框線詞語看解析）</h2>
+          <div class="text-passage">
+            <p>敘里奧今年十二歲，雖然家中人口多，生活<button class="vocab-token" data-key="拮据" aria-pressed="false">拮据</button>，爸爸對子女仍疼愛有加。為了增加收入，爸爸兼職抄寫訂單，每五百張訂單可賺三個銅幣。但爸爸年事已高，經常<button class="vocab-token" data-key="叫苦連天" aria-pressed="false">叫苦連天</button>。敘里奧想幫忙卻被拒絕，他不再<button class="vocab-token" data-key="固執己見" aria-pressed="false">固執己見</button>，心中已產生了想法。</p>
+            <p>當天晚上，敘里奧等爸爸睡了以後，<button class="vocab-token" data-key="躡手躡腳" aria-pressed="false">躡手躡腳</button>的走進爸爸的書房，點上油燈，模仿筆跡寫了一百七十張。</p>
+            <p>因為每天沒睡好，他晚上複習功課總打瞌睡。爸爸忍不住責備他：「你最近行為反常，和從前<button class="vocab-token" data-key="判若兩人" aria-pressed="false">判若兩人</button>，你讓我太失望了！」為了<button class="vocab-token" data-key="助一臂之力" aria-pressed="false">助一臂之力</button>，敘里奧硬把真相吞回去。</p>
+            <p>過了兩個月，爸爸說他完全變了，敘里奧聽了<button class="vocab-token" data-key="心如刀割" aria-pressed="false">心如刀割</button>。但他的決心仍是<button class="vocab-token" data-key="徒然" aria-pressed="false">徒然</button>，夜裡又<button class="vocab-token" data-key="情不自禁" aria-pressed="false">情不自禁</button>的執筆書寫。</p>
+            <p>忽然一本書碰落到地，爸爸站在身後看著不停滑動的筆尖，頓時<button class="vocab-token" data-key="恍然" aria-pressed="false">恍然</button>，胸中充滿了無限的<button class="vocab-token" data-key="懊悔" aria-pressed="false">懊悔</button>和慈愛。早晨醒來，敘里奧看見一頭白髮靠在床沿上，原來爸爸正在<button class="vocab-token" data-key="酣睡" aria-pressed="false">酣睡</button>。</p>
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word" style="margin-top:8px;">請點選左側詞語</div>
+            <p class="detail-mean" style="margin-top:8px;">點擊課文中任何一個框起來的詞語，這裡就會顯示字義、讀音與情感脈絡。</p>
+            <div class="detail-note" style="margin-top:10px;">例如：點選「拮据」或「躡手躡腳」，看看它們的讀音與用法！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Emotion Tracker -->
+    <section class="panel" id="panel-stage" role="tabpanel" aria-labelledby="tab-stage">
+      <div class="card">
+        <h2 class="section-title">父子心境追蹤儀：誤解如何層層堆疊又瞬間冰釋？</h2>
+        <div class="stage-grid">
+          <div class="mood-box">
+            <div class="mood-card" id="mood-son"></div>
+            <div class="mood-card hot" id="mood-dad"></div>
+            <div id="mood-note" style="font-size: 0.98rem; color: var(--muted);"></div>
+          </div>
+
+          <div>
+            <div class="step-list" id="stage-steps">
+              <button class="stage-step-btn" data-step="0" aria-current="step"><span>第 1 幕：爸爸拒絕敘里奧幫忙抄訂單</span><span>起點</span></button>
+              <button class="stage-step-btn" data-step="1"><span>第 2 幕：半夜偷抄 170 張，燈油用多了</span><span>秘密</span></button>
+              <button class="stage-step-btn" data-step="2"><span>第 3 幕：複習打瞌睡，被罵判若兩人</span><span>誤解</span></button>
+              <button class="stage-step-btn" data-step="3"><span>第 4 幕：兩個月消瘦，聽到變了心如刀割</span><span>煎熬</span></button>
+              <button class="stage-step-btn" data-step="4"><span>第 5 幕：書本落地「啪」，爸爸站在身後</span><span>揭曉</span></button>
+              <button class="stage-step-btn" data-step="5"><span>第 6 幕：早晨醒來，一頭白髮靠在床沿</span><span>結局</span></button>
+            </div>
+            <div class="stage-nav">
+              <button class="toggle-btn" id="prev-step">上一幕</button>
+              <button class="primary-btn" id="next-step">下一幕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Foreshadowing & Details -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">亞米契斯的寫作伏筆：點選細節看設計</h2>
+        <div class="struct-tabs">
+          <button class="el-btn" data-el="oil" aria-pressed="true">伏筆一：燈油用多了</button>
+          <button class="el-btn" data-el="math" aria-pressed="false">細節：500 張與 170 張</button>
+          <button class="el-btn" data-el="hair" aria-pressed="false">象徵：一頭白髮</button>
+        </div>
+        <div class="struct-detail" id="el-detail"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = {
+      "拮据": { badge: "形容詞", mean: "手頭緊、經濟困難（「拮」讀 ㄐㄧㄝˊ，「据」讀 ㄐㄩ）", note: "寫出敘里奧家中人口多、收入有限，所以爸爸必須兼職抄寫訂單貼補家用。" },
+      "叫苦連天": { badge: "成語", mean: "接連不斷地喊苦、抱怨", note: "爸爸年事已高，抄寫訂單十分吃力，才讓孝順的敘里奧想幫忙分擔。" },
+      "固執己見": { badge: "成語", mean: "頑固地堅持自己的意見，不肯改變", note: "敘里奧見說服不了爸爸，便不再當面爭執，改用行動在深夜默默幫忙。" },
+      "躡手躡腳": { badge: "成語", mean: "放輕腳步走路，深怕發出聲音（「躡」讀 ㄋㄧㄝˋ）", note: "生動描寫敘里奧半夜走進書房時，既想幫忙又怕吵醒爸爸的小心模樣。" },
+      "判若兩人": { badge: "成語", mean: "前後改變極大，簡直像兩個完全不同的人", note: "爸爸誤以為原本用功的敘里奧突然變得懶散，兩人的誤解在此達到高峰。" },
+      "助一臂之力": { badge: "慣用語", mean: "從旁給予協助、幫忙出力", note: "敘里奧寧可被爸爸責罵也不說出真相，就是希望能繼續幫爸爸分擔辛勞。" },
+      "心如刀割": { badge: "譬喻修辭・成語", mean: "內心極度痛苦，像被刀子割一樣難受", note: "聽到爸爸說「現在完全變了」，覺得爸爸不再愛自己，讓敘里奧萬分心痛。" },
+      "徒然": { badge: "副詞", mean: "白費力氣、毫無結果", note: "雖然下定決心不再半夜抄寫，但一到夜裡又情不自禁走進書房，顯出他的矛盾與孝心。" },
+      "情不自禁": { badge: "成語", mean: "控制不住自己的感情與舉動（「禁」讀 ㄐㄧㄣ）", note: "只要想到爸爸的辛勞，敘里奧就忍不住再次拿起筆來幫忙。" },
+      "恍然": { badge: "副詞", mean: "忽然醒悟、完全明白", note: "爸爸站在身後看見不停滑動的筆尖，瞬間明白過去兩個月所有的疑問與誤會。" },
+      "懊悔": { badge: "動詞", mean: "後悔自責自己做錯了事", note: "爸爸想到自己先前對敘里奧的誤解與怒罵，內心充滿對兒子的愧疚。" },
+      "酣睡": { badge: "動詞", mean: "熟睡、睡得很香甜（「酣」讀 ㄏㄢ）", note: "結尾爸爸把額頭貼近敘里奧胸口酣睡，畫面安靜卻充滿濃厚的父愛。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word" style="margin-top:8px;">${key}</div>
+          <p class="detail-mean" style="margin-top:8px;">釋義：${item.mean}</p>
+          <div class="detail-note" style="margin-top:10px;"><strong>情感脈絡：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    const MOOD_DATA = [
+      {
+        son: "<strong>敘里奧的心情：</strong>心疼爸爸年紀大還叫苦連天，被拒絕後仍暗自決定用行動幫忙。",
+        dad: "<strong>爸爸的心情：</strong>家境雖拮据，但認為兒子的學業比訂單更重要，絕不願剝奪他的學習時間。",
+        note: "這一幕點出父子倆其實都很為對方著想，為後面的誤解埋下動人的前提。"
+      },
+      {
+        son: "<strong>敘里奧的心情：</strong>躡手躡腳抄寫 170 張，既歡喜又恐懼；聽到爸爸開心，自己大受鼓舞。",
+        dad: "<strong>爸爸的心情：</strong>以為自己還沒老、工作速度變快了，只是有點困惑「燈油怎麼用多了」。",
+        note: "「燈油用多了」是作者安排的精巧伏筆，讓讀者替敘里奧捏一把冷汗。"
+      },
+      {
+        son: "<strong>敘里奧的心情：</strong>白天沒精神、被爸爸罵卻硬把真相吞回去，委屈卻甘願繼續承受。",
+        dad: "<strong>爸爸的心情：</strong>看到兒子趴在作業本上睡熟，認為他行為反常、判若兩人，失望又生氣。",
+        note: "誤解開始加深！敘里奧的沉默讓父子之間的距離暫時拉遠。"
+      },
+      {
+        son: "<strong>敘里奧的心情：</strong>聽到爸爸說「完全變了」，心如刀割；下定決心停止卻又情不自禁走進書房。",
+        dad: "<strong>爸爸的心情：</strong>看著愈來愈消瘦的兒子，既生氣他不用功，心裡其實也在擔憂。",
+        note: "「不幫忙好像偷用了一個銅幣」寫出十二歲男孩極度善良的責任感。"
+      },
+      {
+        son: "<strong>敘里奧的心情：</strong>書本掉地「啪」一聲嚇一大跳，被抱住時還急著求爸爸原諒。",
+        dad: "<strong>爸爸的心情：</strong>看見滑動的筆尖頓時恍然，無限懊悔與慈愛湧上心頭，流淚向兒子道歉。",
+        note: "全課最高潮！一句「是我對不起你呀」瞬間化解了兩個月來的冰霜。"
+      },
+      {
+        son: "<strong>敘里奧的心情：</strong>太疲倦很快睡著，清晨醒來看到床沿的白髮，感受到滿滿的愛。",
+        dad: "<strong>爸爸的心情：</strong>心疼地抱兒子上床，拉著他的手守護，把額頭貼近胸口陪他度過一夜。",
+        note: "結尾沒有多餘對話，只用「一頭白髮靠在床沿」的畫面，留下最深沉的餘韻。"
+      }
+    ];
+
+    let curStep = 0;
+    const stepBtns = document.querySelectorAll(".stage-step-btn");
+    const prevStepBtn = document.getElementById("prev-step");
+    const nextStepBtn = document.getElementById("next-step");
+    function renderStage(idx) {
+      curStep = idx;
+      const d = MOOD_DATA[idx];
+      stepBtns.forEach((b, i) => b.setAttribute("aria-current", i === idx ? "step" : "false"));
+      document.getElementById("mood-son").innerHTML = d.son;
+      document.getElementById("mood-dad").innerHTML = d.dad;
+      document.getElementById("mood-note").textContent = "💡 " + d.note;
+      prevStepBtn.disabled = idx === 0;
+      nextStepBtn.disabled = idx === MOOD_DATA.length - 1;
+    }
+    stepBtns.forEach(b => b.addEventListener("click", () => renderStage(Number(b.dataset.step))));
+    prevStepBtn.addEventListener("click", () => { if (curStep > 0) renderStage(curStep - 1); });
+    nextStepBtn.addEventListener("click", () => { if (curStep < 5) renderStage(curStep + 1); });
+    renderStage(0);
+
+    const STRUCT_INFO = {
+      oil: "<strong>伏筆一：「奇怪！近來燈油突然用多了。」</strong><br>爸爸在晚餐時說出這句疑惑，當下沒再追問，卻悄悄提醒讀者：紙包不住火，這個秘密遲早會被發現，也增加故事的緊張感。",
+      math: "<strong>細節：每 500 張賺 3 個銅幣 vs 寫到 170 張（值 1 個銅幣）</strong><br>500 ÷ 3 ≈ 167 張！敘里奧算得非常精確，每天半夜至少寫滿 170 張（約多做爸爸平常的三分之一），代表他每晚都要花將近一到兩小時偷寫，難怪兩個月後會消瘦疲倦。",
+      hair: "<strong>象徵：清晨床沿的「一頭白髮」</strong><br>課文最後不直接說「爸爸好愛我」，而是透過敘里奧醒來第一眼看見靠在床沿酣睡的「一頭白髮」，既呼應前文爸爸「年事已高」，更把深沉的父愛具象化。"
+    };
+    document.getElementById("el-detail").innerHTML = STRUCT_INFO.oil;
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = STRUCT_INFO[btn.dataset.el];
+      });
+    });
+
+    const QUESTIONS = [
+      {
+        q: "1. 課文標題〈少年筆耕〉的「筆耕」是什麼意思？",
+        opts: ["用毛筆在田裡畫圖", "像農夫耕田一樣，靠拿起筆抄寫或寫作來賺取收入維生", "把筆埋進泥土裡當作紀念", "每天練習寫書法比賽"],
+        ans: 1,
+        why: "「筆耕」比喻像農夫耕田一樣勤勞地靠寫字維生。十二歲的敘里奧半夜模仿爸爸筆跡抄寫訂單賺銅幣，正是「少年筆耕」。"
+      },
+      {
+        q: "2. 為什麼敘里奧每天半夜抄寫訂單時，一定要寫到「一百七十張」才肯停筆睡覺？",
+        opts: [
+          "因為書房的油燈剛好只能點寫完一百七十張的時間",
+          "因為爸爸每抄五百張可賺三個銅幣，寫滿一百七十張算起來剛好值一個銅幣",
+          "因為雜誌社規定每天只能寫一百七十張",
+          "因為他想跟爸爸比賽誰寫得比較快"
+        ],
+        ans: 1,
+        why: "課文提到每五百張訂單可賺三個銅幣（500 ÷ 3 ≈ 166.7），寫到一百七十張就穩穩值一個銅幣，能實質貼補家用。"
+      },
+      {
+        q: "3. 爸爸責備敘里奧「和從前判若兩人」時，為什麼敘里奧「硬是把真相吞回去，不做辯解」？",
+        opts: [
+          "因為他忘記自己半夜在做什麼了",
+          "因為他知道一說出真相，爸爸就不會讓他繼續幫忙抄寫，為了助爸爸一臂之力才忍住不說",
+          "因為他害怕被雜誌社發現字跡不一樣",
+          "因為他其實真的很討厭寫功課"
+        ],
+        ans: 1,
+        why: "爸爸一開始就說「不願剝奪你的學習時間」，敘里奧清楚只要說出真相就會被禁止幫忙，所以寧可受委屈也要繼續助爸爸一臂之力。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈少年筆耕〉課文的說法「有誤」？",
+        opts: [
+          "小晴：敘里奧半夜「躡手躡腳」走進書房，是指他放輕腳步深怕發出聲音吵醒爸爸。",
+          "阿豪：晚餐時爸爸發現「燈油突然用多了」，其實是暗示敘里奧半夜偷點燈抄寫的伏筆。",
+          "小宇：爸爸是聽了媽媽的告密，才知道敘里奧半夜偷寫訂單的真相。",
+          "小涵：結尾「一頭白髮靠在床沿上酣睡」，展現了爸爸對兒子無限的懊悔與深沉父愛。"
+        ],
+        ans: 2,
+        why: "爸爸並不是聽媽媽告密才知道的！而是敘里奧夜裡不小心把一本書碰落到地發出「啪」的聲響，爸爸進書房看見正在滑動的筆尖才頓時恍然大悟。"
+      },
+      {
+        q: "5. 課文寫敘里奧聽到爸爸說「以前他是個用功的好孩子，現在完全變了」時「心如刀割」。這句話運用了哪種修辭？",
+        opts: ["譬喻法（兼具誇飾）", "設問法", "頂真法", "排比法"],
+        ans: 0,
+        why: "句中有喻詞「如」，把內心的傷痛比喻成「像被刀子割一樣」（同時也帶有誇飾效果），強烈表達敘里奧的難過。"
+      },
+      {
+        q: "6. 讀完〈少年筆耕〉，這篇文章最主要想傳達什麼樣的情感？",
+        opts: [
+          "小學生應該放棄學業去打工賺錢",
+          "子孝父慈：敘里奧體貼分擔家計的孝心，以及父親得知真相後深沉愧疚與疼愛的親情",
+          "抄寫訂單比讀書更有意義",
+          "夜晚讀書很容易把書本弄掉在地上"
+        ],
+        ans: 1,
+        why: "整篇故事透過誤解與和解，刻畫了少年體貼孝順、不求回報的付出，以及父親嚴厲背後的關愛與溫柔守護。"
+      }
+    ];
+
+    let qIdx = 0, score = 0, answered = false, bestScore = null;
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function bindNext() {
+      document.getElementById("q-next").addEventListener("click", () => {
+        if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+      });
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box"; fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      document.querySelectorAll(".opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太棒了！你完全讀懂了〈少年筆耕〉的父子深情與寫作伏筆！"
+        : score >= 4 ? "表現很不錯！可以再到「父子心境追蹤儀」回顧一下細節喔。"
+        : "別氣餒！先到「課文精讀」與「心境追蹤儀」走一遍，再來挑戰吧！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0; score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress"><span id="q-counter"></span><span id="q-score-live"></span></div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        bindNext();
+        loadQuestion();
+      });
+    }
+
+    bindNext();
+    loadQuestion();
+  </script>
+</body>
+</html>

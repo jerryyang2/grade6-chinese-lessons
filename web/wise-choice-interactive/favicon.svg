@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#F6F1E7"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#1C1A17" stroke-width="2.5"/>
+  <!-- Kettle -->
+  <rect x="16" y="16" width="32" height="26" rx="6" stroke="#1C1A17" stroke-width="2.5" fill="#FFFDF8"/>
+  <!-- Half water -->
+  <rect x="18" y="29" width="28" height="11" rx="3" fill="rgba(200,62,43,0.18)"/>
+  <line x1="18" y1="29" x2="46" y2="29" stroke="#C83E2B" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Flame -->
+  <path d="M32,44 Q37,49 35,54 Q33,56 32,56 Q31,56 29,54 Q27,49 32,44 Z" fill="#C83E2B"/>
+</svg>

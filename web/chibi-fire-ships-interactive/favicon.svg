@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#F6F1E7"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#1C1A17" stroke-width="2.5"/>
+  <!-- Flame -->
+  <path d="M32,10 Q44,22 40,34 Q36,40 32,40 Q28,40 24,34 Q20,22 32,10 Z" fill="#C83E2B" opacity="0.25" stroke="#C83E2B" stroke-width="2.5"/>
+  <path d="M32,20 Q37,27 35,34 Q33,38 32,38 Q31,38 29,34 Q27,27 32,20 Z" fill="#C83E2B"/>
+  <!-- Ship hull -->
+  <polygon points="14,40 50,40 44,51 20,51" stroke="#1C1A17" stroke-width="2.5" fill="#FFFDF8"/>
+</svg>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十、戲術 — 課堂學習單</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --ink: #1C1A17;
+      --muted: #5C554B;
+      --accent: #C83E2B;
+      --line: #C9BFA9;
+      --card: #FFFDF8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #E8E0D2;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 14mm 15mm;
+      box-shadow: 0 8px 24px rgba(28, 26, 23, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin: 2px 0 8px;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row span {
+      border-bottom: 1px solid var(--ink);
+      min-width: 90px;
+      display: inline-block;
+      margin-left: 4px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 14px 0 8px;
+      padding: 4px 10px;
+      background: var(--paper);
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--paper);
+      font-weight: 700;
+      text-align: center;
+    }
+    .vocab-word { font-weight: 700; white-space: nowrap; }
+    .blank-line {
+      border-bottom: 1px dashed var(--muted);
+      height: 22px;
+      margin: 4px 0;
+    }
+    .q-block {
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 14px;
+      padding-left: 12px;
+    }
+    .answer-page {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--accent);
+    }
+    .hidden { display: none; }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12.5px; }
+      .toolbar { display: none; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .answer-page {
+        page-break-before: always;
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+      .answer-page.hidden { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← 返回互動學習網</a>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="toggle-ans" type="button">顯示／隱藏教師解答</button>
+      <button class="btn primary" type="button" onclick="window.print()">列印／另存 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="kicker">國小六年級國語・課文學習單</div>
+      <h1>十、戲術（清・蒲松齡《聊齋志異》）</h1>
+      <div class="meta-row">
+        班級：<span></span> 座號：<span></span> 姓名：<span></span> 日期：<span></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、重點語詞十詞精練（請將代號填入正確的語詞解釋中）</h2>
+      <p style="margin:4px 0 8px; color:var(--muted); font-size:13px;">
+        詞庫：<strong>A. 可容升</strong>　<strong>B. 亦如俗戲</strong>　<strong>C. 席</strong>　<strong>D. 置</strong>　<strong>E. 旋出</strong>　<strong>F. 傾注</strong>　<strong>G. 頃刻</strong>　<strong>H. 一一量入</strong>　<strong>I. 畢</strong>　<strong>J. 猶</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">代號</th>
+            <th style="width:82%">語詞解釋與文言文語境</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>(　　)</td><td>大約可以容納一升的容量（課文：形容桶子的大小）。</td></tr>
+          <tr><td>(　　)</td><td>也像一般民間常見的魔術戲法一樣（課文：交代道具外觀）。</td></tr>
+          <tr><td>(　　)</td><td>草蓆、蓆子（課文：鋪在街上用來盛裝白米）。</td></tr>
+          <tr><td>(　　)</td><td>放置、擺設（課文：把兩張草蓆鋪放在街上）。</td></tr>
+          <tr><td>(　　)</td><td>隨即拿出、立刻取出來（課文：把升伸進桶裡馬上舀出）。</td></tr>
+          <tr><td>(　　)</td><td>倒出來、傾倒（課文：把滿升的白米倒在草蓆上）。</td></tr>
+          <tr><td>(　　)</td><td>極短的時間、一會兒（課文：很快地兩張草蓆都裝滿了米）。</td></tr>
+          <tr><td>(　　)</td><td>一升一升地量好並倒回桶中（課文：魔術收尾動作）。</td></tr>
+          <tr><td>(　　)</td><td>完畢、結束（課文：把米全部倒回桶子之後）。</td></tr>
+          <tr><td>(　　)</td><td>仍然、還是（課文：舉起桶子一看，依然是空的）。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>二、「無底空桶」戲法步驟與奇特之處整理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">戲法階段</th>
+            <th style="width:42%">表演者的動作</th>
+            <th style="width:38%">為什麼讓觀眾覺得驚奇？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vocab-word">1. 展示道具</td>
+            <td>拿出無底、中空、只能容納一升的小桶，並在街上鋪兩張草蓆。</td>
+            <td><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">2. 取米倒出</td>
+            <td>持升入桶，旋出即滿白米，反覆取傾，頃刻兩席皆滿。</td>
+            <td><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">3. 量回驗桶</td>
+            <td>將兩席白米一一量入桶中，完畢後舉起桶子。</td>
+            <td><div class="blank-line"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、閱讀理解與推論思考</h2>
+      <div class="q-block">
+        <div class="q-title">1. （　）作者在結尾寫「奇在多也！」，這裡的「多」指的是什麼？</div>
+        <div class="opts">
+          <div>(A) 街上圍觀的群眾非常多</div>
+          <div>(B) 一只無底小空桶竟然能不斷變出兩大蓆子的白米，且倒回去又消失無蹤</div>
+          <div>(C) 表演者帶了很多個不同的木桶</div>
+          <div>(D) 表演者說了很多笑話逗大家開心</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">2. （　）本課選自《聊齋志異》，全文不到百字卻生動精彩，主要是運用了什麼寫作手法？</div>
+        <div class="opts">
+          <div>(A) 用小桶容量與兩大蓆滿米的強烈對比，製造奇幻感</div>
+          <div>(B) 詳細揭穿魔術師藏米的機關原理</div>
+          <div>(C) 用大量對話描寫觀眾的吵鬧聲</div>
+          <div>(D) 詳細介紹白米的種植過程</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">3. 簡答題：如果這個街頭魔術真的發生在你眼前，你推測表演者可能是怎麼把米變出來的？（請發揮觀察力與想像力寫出你的猜測）</div>
+        <div class="blank-line"></div>
+        <div class="blank-line"></div>
+      </div>
+    </section>
+
+    <section class="answer-page hidden" id="ans-sec">
+      <h2>教師參考解答（第二頁）</h2>
+      <p><strong>一、重點語詞十詞精練：</strong></p>
+      <p>1. <strong>A</strong>（可容升）　2. <strong>B</strong>（亦如俗戲）　3. <strong>C</strong>（席）　4. <strong>D</strong>（置）　5. <strong>E</strong>（旋出）</p>
+      <p>6. <strong>F</strong>（傾注）　7. <strong>G</strong>（頃刻）　8. <strong>H</strong>（一一量入）　9. <strong>I</strong>（畢）　10. <strong>J</strong>（猶）</p>
+      <p><strong>二、「無底空桶」戲法步驟與奇特之處整理（參考方向）：</strong></p>
+      <ul>
+        <li><strong>1. 展示道具：</strong>桶子「無底、中空」且容量極小，看起來不可能藏任何東西。</li>
+        <li><strong>2. 取米倒出：</strong>小桶竟然在短時間內源源不絕倒出裝滿兩張草蓆的白米，數量遠超桶身容量。</li>
+        <li><strong>3. 量回驗桶：</strong>把大量白米倒回無底空桶後舉起，竟然又變回空桶，完全不留痕跡。</li>
+      </ul>
+      <p><strong>三、閱讀理解與推論思考：</strong></p>
+      <p>1. <strong>(B)</strong>　2. <strong>(A)</strong></p>
+      <p>3. <strong>簡答參考：</strong>能提出合理推論即可（例如：米其實藏在表演者寬大的袖子、長袍夾層，或草蓆／地面有暗格；或利用障眼法與快速替換道具）。</p>
+    </section>
+  </main>
+
+  <script>
+    const ansSec = document.getElementById('ans-sec');
+    document.getElementById('toggle-ans').addEventListener('click', () => {
+      ansSec.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

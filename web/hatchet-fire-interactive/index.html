@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飢渴好「火」伴（蓋瑞‧伯森）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7; --card: #FFFDF8; --fg: #1C1A17; --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16); --accent: #C83E2B; --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43; --ok-soft: rgba(31, 110, 67, 0.11); --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg); font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65; min-height: 100vh;
+    }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .hero {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;
+    }
+    .hero-tag { font-size: 0.88rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.2; letter-spacing: 0.04em; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 6px;
+      padding: 8px 14px; font-size: 0.9rem; font-weight: 700;
+    }
+    .stat-pill span { color: var(--accent); }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; font-size: 1rem; font-weight: 700; text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tab-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .tab-btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before { content: ""; width: 8px; height: 22px; background: var(--accent); display: inline-block; }
+
+    .reading-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .reading-grid { grid-template-columns: 1fr; } }
+    .text-passage {
+      font-size: 1.05rem; line-height: 1.98; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vocab-token {
+      background: #FFF; border: 1.5px solid var(--fg); border-radius: 5px;
+      padding: 1px 7px; margin: 0 2px; font-size: inherit; font-weight: 700;
+      display: inline-block; line-height: 1.45;
+    }
+    .vocab-token:hover { border-color: var(--accent); color: var(--accent); }
+    .vocab-token[aria-pressed="true"] { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .detail-box { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; align-self: start; }
+    .detail-word { font-size: 1.75rem; font-weight: 800; color: var(--accent); }
+    .detail-badge { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border: 1px solid var(--fg); border-radius: 4px; }
+    .detail-mean { font-size: 1.12rem; font-weight: 700; }
+    .detail-note { font-size: 0.98rem; color: var(--muted); background: var(--bg); padding: 12px 14px; border-radius: 6px; border: 1px dashed var(--line); }
+
+    /* Fire Lab */
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .svg-stage {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 340px;
+    }
+    .lab-group { margin-bottom: 16px; }
+    .lab-label { font-weight: 700; margin-bottom: 8px; font-size: 1rem; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-btn {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 10px 14px; font-size: 0.95rem; font-weight: 700;
+    }
+    .choice-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .primary-btn {
+      background: var(--accent); color: #FFF; border: none; border-radius: 6px;
+      padding: 12px 20px; font-size: 1rem; font-weight: 700;
+    }
+    .lab-result {
+      margin-top: 14px; padding: 16px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg);
+    }
+    .lab-result.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .lab-result.err { border-left-color: var(--accent); background: var(--warn-soft); }
+
+    /* Structure */
+    .struct-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .struct-tabs { grid-template-columns: 1fr; } }
+    .el-btn {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 12px 10px; text-align: center; font-weight: 700;
+    }
+    .el-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .struct-detail { padding: 18px 20px; background: var(--bg); border-left: 4px solid var(--accent); border-radius: 4px; font-size: 1.05rem; }
+
+    /* Quiz */
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 10px; }
+    .opt-btn {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line);
+      border-radius: 6px; padding: 14px 18px; font-size: 1.02rem;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--fg); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--warn-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback-box { margin-top: 16px; padding: 16px 18px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+    .score-summary { text-align: center; padding: 28px 16px; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 第八課互動學習網</div>
+        <h1>《飢渴好「火」伴》蓋瑞‧伯森</h1>
+        <p class="hero-sub">點擊課文重點詞語、親手做一次「燃燒三要素」生火實驗，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文精讀與詞語</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" id="tab-lab">2. 荒野生火實驗室</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 心境轉折與修辭</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精選段落（點擊框線詞語看解析）</h2>
+          <div class="text-passage">
+            <p>未料，飛機起飛不久，駕駛員卻心臟病突發猝死，飛機摔落在<button class="vocab-token" data-key="杳無人煙" aria-pressed="false">杳無人煙</button>的森林深處。<button class="vocab-token" data-key="死裡逃生" aria-pressed="false">死裡逃生</button>的布萊恩，憑著上飛機前媽媽送的一把手斧，在荒野中求生。他必須忍受身上的傷痛、飢餓及<button class="vocab-token" data-key="漫無邊際" aria-pressed="false">漫無邊際</button>的孤獨。</p>
+            <p>第三天深夜，剛被豪豬攻擊的布萊恩，忍著劇痛從腿上拔出斷刺，加上連日來由黑夜引發的恐懼，開始<button class="vocab-token" data-key="自怨自艾" aria-pressed="false">自怨自艾</button>……他哭到<button class="vocab-token" data-key="筋疲力盡" aria-pressed="false">筋疲力盡</button>，卻什麼也沒改變，終於又睡著了。</p>
+            <p>清晨，沙地上的手斧引起他的注意，他<button class="vocab-token" data-key="靈光一閃" aria-pressed="false">靈光一閃</button>，火！這把手斧就是關鍵。他到外頭拿了些乾草進來，卻<button class="vocab-token" data-key="眼巴巴" aria-pressed="false">眼巴巴</button>看火花熄滅。後來在湖邊採集樺樹乾裂處的細小毛鬚，繞成棒球般大小的火種球。</p>
+            <p>「好餓！」布萊恩<button class="vocab-token" data-key="頹然" aria-pressed="false">頹然</button>跌坐，他回想科學課：燃料有了，熱源有了，燃燒還需要氧氣！布萊恩緊握手斧，<button class="vocab-token" data-key="靜心凝神" aria-pressed="false">靜心凝神</button>，先是吹得太賣力熄滅了；再次出擊時輕輕的吹，紅色<button class="vocab-token" data-key="熾熱" aria-pressed="false">熾熱</button>由小火花竄進樹皮，變成火蟲、紅炭，瞬間化為<button class="vocab-token" data-key="烈焰" aria-pressed="false">烈焰</button>！</p>
+            <p>他斜靠在洞穴入口，微微笑著：「我有個名叫『火』的朋友。」<button class="vocab-token" data-key="裊裊輕煙" aria-pressed="false">裊裊輕煙</button>盤旋在他的腦袋上方，心想：「真想知道爸爸、媽媽現在正在做什麼？」</p>
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word" style="margin-top:8px;">請點選左側詞語</div>
+            <p class="detail-mean" style="margin-top:8px;">點擊課文中任何一個框起來的詞語，這裡就會顯示讀音、字義與閱讀線索。</p>
+            <div class="detail-note" style="margin-top:10px;">特別留意：「自怨自艾」的「艾」讀音和平常不一樣喔，點點看就知道！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Fire Science Lab -->
+    <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="card">
+        <h2 class="section-title">荒野生火實驗室：幫布萊恩點燃那把火！</h2>
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg width="100%" viewBox="0 0 500 320" fill="none" aria-label="生火實驗示意圖">
+              <rect x="20" y="20" width="460" height="280" rx="10" stroke="#1C1A17" stroke-width="2" fill="#FFFDF8"/>
+              <path d="M90,260 Q250,40 410,260" stroke="#1C1A17" stroke-width="2.5" stroke-dasharray="6 4" fill="rgba(28,26,23,0.04)"/>
+              <!-- Fuel visual -->
+              <ellipse cx="250" cy="245" rx="68" ry="18" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+              <text id="lab-fuel-txt" x="250" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1A17">尚未選擇火種</text>
+              <!-- Sparks / Flame -->
+              <g id="lab-sparks" style="display:none">
+                <circle cx="235" cy="215" r="5" fill="#C83E2B"/>
+                <circle cx="262" cy="205" r="4" fill="#C83E2B"/>
+                <circle cx="250" cy="222" r="5" fill="#C83E2B"/>
+              </g>
+              <g id="lab-flame" style="display:none">
+                <path d="M250,95 Q305,165 288,225 Q270,248 250,248 Q230,248 212,225 Q195,165 250,95 Z" fill="#C83E2B" opacity="0.25" stroke="#C83E2B" stroke-width="3"/>
+                <path d="M250,145 Q280,185 268,225 Q258,240 250,240 Q242,240 232,225 Q220,185 250,145 Z" fill="#C83E2B"/>
+              </g>
+              <text id="lab-status" x="250" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#C83E2B">請選擇「火種」與「吹氣方式」後按下敲擊</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="lab-group">
+              <div class="lab-label">步驟 1：選擇燃料（火種）</div>
+              <div class="choice-row">
+                <button class="choice-btn" data-fuel="grass" aria-pressed="true">外頭的乾草堆</button>
+                <button class="choice-btn" data-fuel="birch" aria-pressed="false">樺樹皮細毛鬚球</button>
+              </div>
+            </div>
+            <div class="lab-group">
+              <div class="lab-label">步驟 2：手斧敲出火花後，怎麼提供氧氣？</div>
+              <div class="choice-row">
+                <button class="choice-btn" data-air="none" aria-pressed="true">不吹氣，等它自己燒</button>
+                <button class="choice-btn" data-air="hard" aria-pressed="false">用力猛吹</button>
+                <button class="choice-btn" data-air="gentle" aria-pressed="false">輕輕柔柔地吹</button>
+              </div>
+            </div>
+            <button class="primary-btn" id="run-fire-btn">用斧背敲擊岩壁！</button>
+            <div class="lab-result" id="lab-result">
+              <strong>實驗提示：</strong>燃燒需要「熱源（手斧火花）＋ 燃料 ＋ 氧氣」，試試看哪一組搭配才能成功生火！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Structure & Rhetoric -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">課文寫作拆解：點選主題看分析</h2>
+        <div class="struct-tabs">
+          <button class="el-btn" data-el="arc" aria-pressed="true">① 布萊恩的心境轉折</button>
+          <button class="el-btn" data-el="title" aria-pressed="false">② 標題「飢渴好『火』伴」</button>
+          <button class="el-btn" data-el="detail" aria-pressed="false">③ 動作與火焰層次描寫</button>
+        </div>
+        <div class="struct-detail" id="el-detail"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = {
+      "杳無人煙": { badge: "成語", mean: "偏僻荒涼，看不見人家與炊煙", note: "「杳」讀 ㄧㄠˇ，形容深山森林裡完全沒有人居住，襯托布萊恩的孤立無援。" },
+      "死裡逃生": { badge: "成語", mean: "從極度危險的絕境中活下來", note: "小飛機墜毀、駕駛員猝死，十三歲的布萊恩奇蹟般存活下來。" },
+      "漫無邊際": { badge: "成語", mean: "廣大無邊，看不到盡頭", note: "課文用來形容孤獨感像無邊的大海一樣籠罩著布萊恩。" },
+      "自怨自艾": { badge: "成語・多音字", mean: "自己悔恨、埋怨（「艾」在此讀 ㄧˋ，原意為治理、改正）", note: "面對黑暗與傷痛，布萊恩一度陷入自我埋怨與無助。" },
+      "筋疲力盡": { badge: "成語", mean: "形容非常疲累，一點力氣也沒有了", note: "哭到沒力氣卻發現現實依然一片漆黑，這是他情緒最低谷的時刻。" },
+      "靈光一閃": { badge: "成語", mean: "腦中突然閃過一個絕妙的好主意", note: "看見手斧金屬閃光，回憶起昨晚擊中岩壁的火花，成為全課轉折點！" },
+      "眼巴巴": { badge: "狀態詞", mean: "急切期待卻無可奈何看著的樣子", note: "乾草引燃失敗時，只能眼睜睜看火花熄滅的焦急神情。" },
+      "頹然": { badge: "副詞", mean: "失意、沮喪而沒有精神的樣子", note: "多次失敗加上飢餓，讓布萊恩無力地跌坐在地上。" },
+      "靜心凝神": { badge: "四字詞語", mean: "使心情平靜下來，集中全部精神", note: "不再慌張哭泣，而是冷靜思考科學課學過的燃燒原理。" },
+      "熾熱": { badge: "形容詞", mean: "溫度極高、火勢猛烈", note: "「熾」讀 ㄔˋ，描寫小火星在樺樹皮上漸漸變紅、發熱的過程。" },
+      "烈焰": { badge: "名詞", mean: "猛烈燃燒的大火", note: "從火星 → 火蟲 → 紅炭 → 烈焰，層層遞進寫出生火成功的震撼。" },
+      "裊裊輕煙": { badge: "四字詞語", mean: "煙氣輕柔、細長地向上盤旋飄動", note: "「裊」讀 ㄋㄧㄠˇ，營造出危機暫時解除後平靜、思念家人的氛圍。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word" style="margin-top:8px;">${key}</div>
+          <p class="detail-mean" style="margin-top:8px;">釋義：${item.mean}</p>
+          <div class="detail-note" style="margin-top:10px;"><strong>閱讀線索：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    // Fire Lab
+    let selFuel = "grass";
+    let selAir = "none";
+    document.querySelectorAll("[data-fuel]").forEach(b => b.addEventListener("click", () => {
+      selFuel = b.dataset.fuel;
+      document.querySelectorAll("[data-fuel]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      document.getElementById("lab-fuel-txt").textContent = selFuel === "grass" ? "乾草堆" : "樺樹皮細毛鬚球";
+    }));
+    document.querySelectorAll("[data-air]").forEach(b => b.addEventListener("click", () => {
+      selAir = b.dataset.air;
+      document.querySelectorAll("[data-air]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    }));
+    document.getElementById("lab-fuel-txt").textContent = "乾草堆";
+
+    document.getElementById("run-fire-btn").addEventListener("click", () => {
+      const sparks = document.getElementById("lab-sparks");
+      const flame = document.getElementById("lab-flame");
+      const status = document.getElementById("lab-status");
+      const res = document.getElementById("lab-result");
+      sparks.style.display = "block";
+      flame.style.display = "none";
+
+      if (selFuel === "grass") {
+        status.textContent = "火星落入乾草堆後熄滅了！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>生火失敗：</strong>乾草不夠細軟，火星沒辦法順利附著燃燒，需要像「絨毛或碎紙片」般的細纖維！";
+      } else if (selAir === "none") {
+        status.textContent = "小火星閃了一下就熄滅了！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>生火失敗：</strong>有了樺樹皮燃料和火花熱源，但「氧氣不足」，火花很快被餓死了！";
+      } else if (selAir === "hard") {
+        status.textContent = "吹得太用力，亮光被吹熄了！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>生火失敗：</strong>雖然有氧氣，但猛烈的氣流直接帶走熱量把火星吹熄了，試試看「輕輕柔柔地吹」！";
+      } else {
+        flame.style.display = "block";
+        status.textContent = "「有火了！有火了！」";
+        res.className = "lab-result ok";
+        res.innerHTML = "<strong>生火成功！</strong>熱源（手斧火花）＋ 燃料（樺樹皮細毛鬚）＋ 適量氧氣（輕柔吹氣），小火花變成火蟲、紅炭，瞬間化為熊熊烈焰！";
+      }
+    });
+
+    const STRUCT_INFO = {
+      arc: "<strong>① 心境轉折三部曲</strong><br>【低谷】深夜被豪豬刺傷、在黑暗中哭到筋疲力盡 → 【轉折】清晨看見手斧閃光、冷靜回想科學課 → 【希望】點燃烈焰後微笑，把火當成朋友與守衛。",
+      title: "<strong>② 標題「飢渴好『火』伴」的雙關與擬人</strong><br>「火」與「夥」同音，構成<strong>雙關修辭</strong>；「飢渴」則把火當成會肚子餓、需要不斷吃進木柴的好朋友，運用了<strong>擬人修辭</strong>。",
+      detail: "<strong>③ 火焰成長的層次描寫</strong><br>作者依序寫出「小火星 → 火蟲 → 紅炭 → 火球 → 烈焰」，搭配「竄進、移動、長大、會合、壯大」等動詞，讓讀者在腦中看見火焰慢慢燃起來的畫面。"
+    };
+    document.getElementById("el-detail").innerHTML = STRUCT_INFO.arc;
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = STRUCT_INFO[btn.dataset.el];
+      });
+    });
+
+    const QUESTIONS = [
+      {
+        q: "1. 課文標題〈飢渴好「火」伴〉中，「火」字加上引號主要運用了哪兩種修辭技巧？",
+        opts: ["排比與設問", "雙關與擬人", "誇飾與頂真", "倒裝與映襯"],
+        ans: 1,
+        why: "「火」與「夥伴」的「夥」同音（雙關）；「飢渴」與「朋友」把火當成需要餵木柴的生物（擬人）。"
+      },
+      {
+        q: "2. 布萊恩為什麼放棄原本找來的乾草堆，改去湖邊採集「白色樺樹皮的細小毛鬚」？",
+        opts: [
+          "因為乾草堆被豪豬吃光了",
+          "因為樺樹皮乾裂處的小毛鬚既細又軟，像碎紙片一樣容易引燃火星",
+          "因為樺樹皮本身就會發光",
+          "因為媽媽上飛機前交代他只能用樺樹皮"
+        ],
+        ans: 1,
+        why: "乾草不夠細軟，無法引燃微弱火星；樺樹皮像乾淨的紙張，乾裂處細細的毛鬚才能承接火星。"
+      },
+      {
+        q: "3. 課文中：「他靈光一閃，火！這把手斧就是關鍵。」布萊恩是怎麼發現手斧可以生火的？",
+        opts: [
+          "在飛機殘骸裡找到說明書",
+          "看見沙地上的手斧反光，想起昨晚摸黑丟向豪豬時，手斧擊中岩壁擦出一串火花",
+          "用放大鏡把太陽光聚焦在手斧上",
+          "爸爸在電話裡教他的方法"
+        ],
+        ans: 1,
+        why: "前一晚豪豬闖進洞穴，布萊恩摸黑丟出手斧擊中黑色岩壁擦出火花，清晨看到手斧反光才突然聯想起來。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈飢渴好「火」伴〉的說法「有誤」？",
+        opts: [
+          "小辰：布萊恩回想自然科學課，發現燃燒除了燃料和熱源，還需要「氧氣」。",
+          "小柔：布萊恩第一次對著樹皮吹氣時，因為吹得太大口太賣力，反而把亮光吹熄了。",
+          "阿凱：「自怨自艾」的「艾」在這裡讀作「ㄧˋ」，意思是自我悔恨、抱怨。",
+          "小欣：生火成功後，布萊恩立刻丟進最大根的潮濕木頭，火就燒得非常穩定。"
+        ],
+        ans: 3,
+        why: "課文寫到布萊恩先到林間折取「枯死的細樹枝」，等小樹枝燃燒穩定後，才去找「較大的木頭」添進火堆喔！"
+      },
+      {
+        q: "5. 生火成功後，布萊恩對火說「你好，火。」並稱火「既是朋友，也是守衛」。為什麼火是他的「守衛」？",
+        opts: [
+          "因為火可以幫他把飛機修好",
+          "因為維持火堆可以防止豪豬等野生動物闖進洞穴",
+          "因為火會說話陪他聊天",
+          "因為火可以讓岩壁變成透明的"
+        ],
+        ans: 1,
+        why: "課文寫道：「要是能維持這堆小火，就可以防止豪豬等動物闖進來。火，既是朋友，也是守衛。」"
+      },
+      {
+        q: "6. 讀完〈飢渴好「火」伴〉，布萊恩能從絕望哭泣走向成功生火，最關鍵的態度是什麼？",
+        opts: [
+          "遇到困難時先大哭一場，等待別人自動來救自己",
+          "在困境中冷靜觀察環境、活用學過的科學知識，並且失敗後不放棄、不斷調整做法",
+          "只要運氣好就能生火，不需要思考原因",
+          "放棄在森林求生，直接閉上眼睛睡覺"
+        ],
+        ans: 1,
+        why: "布萊恩經歷乾草失敗、吹氣太用力熄滅，但他沒有放棄，而是靜心凝神思考燃燒三要素並調整吹氣力道，終於成功。"
+      }
+    ];
+
+    let qIdx = 0, score = 0, answered = false, bestScore = null;
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function bindNext() {
+      document.getElementById("q-next").addEventListener("click", () => {
+        if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+      });
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box"; fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      document.querySelectorAll(".opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太厲害了！你完全掌握了〈飢渴好「火」伴〉的科學原理與寫作技巧！"
+        : score >= 4 ? "表現很棒！可以再到「荒野生火實驗室」複習細節喔。"
+        : "別氣餒！先到「課文精讀」與「生火實驗室」玩一遍，再來挑戰吧！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0; score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress"><span id="q-counter"></span><span id="q-score-live"></span></div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        bindNext();
+        loadQuestion();
+      });
+    }
+
+    bindNext();
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十二、少年筆耕 — 課堂學習單</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --ink: #1C1A17;
+      --muted: #5C554B;
+      --accent: #C83E2B;
+      --line: #C9BFA9;
+      --card: #FFFDF8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #E8E0D2;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 14mm 15mm;
+      box-shadow: 0 8px 24px rgba(28, 26, 23, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin: 2px 0 8px;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row span {
+      border-bottom: 1px solid var(--ink);
+      min-width: 90px;
+      display: inline-block;
+      margin-left: 4px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 14px 0 8px;
+      padding: 4px 10px;
+      background: var(--paper);
+      border-left: 4px solid var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--paper);
+      font-weight: 700;
+      text-align: center;
+    }
+    .vocab-word { font-weight: 700; white-space: nowrap; }
+    .blank-line {
+      border-bottom: 1px dashed var(--muted);
+      height: 22px;
+      margin: 4px 0;
+    }
+    .q-block {
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 14px;
+      padding-left: 12px;
+    }
+    .answer-page {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--accent);
+    }
+    .hidden { display: none; }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 12.5px; }
+      .toolbar { display: none; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .answer-page {
+        page-break-before: always;
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+      .answer-page.hidden { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← 返回互動學習網</a>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="toggle-ans" type="button">顯示／隱藏教師解答</button>
+      <button class="btn primary" type="button" onclick="window.print()">列印／另存 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="kicker">國小六年級國語・課文學習單</div>
+      <h1>十二、少年筆耕（亞米契斯）</h1>
+      <div class="meta-row">
+        班級：<span></span> 座號：<span></span> 姓名：<span></span> 日期：<span></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>一、重點語詞十詞精練（請將代號填入正確的語詞解釋中）</h2>
+      <p style="margin:4px 0 8px; color:var(--muted); font-size:13px;">
+        詞庫：<strong>A. 拮据</strong>　<strong>B. 叫苦連天</strong>　<strong>C. 固執己見</strong>　<strong>D. 躡手躡腳</strong>　<strong>E. 判若兩人</strong>　<strong>F. 助一臂之力</strong>　<strong>G. 心如刀割</strong>　<strong>H. 徒然</strong>　<strong>I. 情不自禁</strong>　<strong>J. 恍然</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">代號</th>
+            <th style="width:82%">語詞解釋與課文語境</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>(　　)</td><td>經濟困窘、手頭不寬裕（課文：家中人口多，生活困難）。</td></tr>
+          <tr><td>(　　)</td><td>連聲喊苦、不停抱怨辛勞（課文：爸爸兼職抄寫訂單十分疲累）。</td></tr>
+          <tr><td>(　　)</td><td>頑固堅持自己的意見，不願改變（課文：敘里奧沒有繼續和爸爸爭執）。</td></tr>
+          <tr><td>(　　)</td><td>放輕腳步，小心翼翼生怕發出聲音（課文：半夜走進書房）。</td></tr>
+          <tr><td>(　　)</td><td>前後表現截然不同，好像兩個人（課文：爸爸責備敘里奧功課退步）。</td></tr>
+          <tr><td>(　　)</td><td>伸出援手、給予幫助（課文：敘里奧想替父親分擔家計）。</td></tr>
+          <tr><td>(　　)</td><td>內心悲痛得像被刀割一樣（課文：被爸爸誤會卻不能說出真相）。</td></tr>
+          <tr><td>(　　)</td><td>白白地、沒有效果（課文：再怎麼努力撐著也無法不睡著）。</td></tr>
+          <tr><td>(　　)</td><td>感情激動到無法自我控制（課文：父子相認時淚水奪眶而出）。</td></tr>
+          <tr><td>(　　)</td><td>突然明白、頓時醒悟（課文：爸爸看見書房真相後理解一切）。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>二、敘里奧的祕密行動與父子心情對照表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">情節階段</th>
+            <th style="width:40%">爸爸的想法與反應</th>
+            <th style="width:40%">敘里奧的心情與選擇</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vocab-word">1. 拒絕幫忙</td>
+            <td>認為學業比訂單更重要，不願剝奪長子學習時間。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">2. 半夜代抄</td>
+            <td>以為自己還未老、手腳依然俐落，只困惑燈油變費。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+          <tr>
+            <td class="vocab-word">3. 誤會與真相</td>
+            <td>責備敘里奧行為反常，直到半夜親眼看見真相才恍然大悟。</td>
+            <td><div class="blank-line"></div><div class="blank-line"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、閱讀理解與品格思考</h2>
+      <div class="q-block">
+        <div class="q-title">1. （　）敘里奧為什麼不直接告訴爸爸自己半夜幫忙抄寫訂單，反而默默承受誤會？</div>
+        <div class="opts">
+          <div>(A) 他怕爸爸發現他字寫得不夠好看</div>
+          <div>(B) 他知道爸爸重視他的學業，一旦說出真相就會被禁止幫忙</div>
+          <div>(C) 他想趁機跟爸爸要更多零用錢</div>
+          <div>(D) 他不喜歡和爸爸說話</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">2. （　）爸爸在知道真相前「嚴厲責備敘里奧」，知道真相後卻「痛哭流涕抱住他」，這說明了什麼？</div>
+        <div class="opts">
+          <div>(A) 爸爸的脾氣陰晴不定</div>
+          <div>(B) 無論是嚴格要求學業或心疼愧疚，都源自爸爸對孩子深沉的愛</div>
+          <div>(C) 爸爸以後再也不會工作了</div>
+          <div>(D) 敘里奧以後不用再寫功課了</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">3. 簡答題：如果家中遇到困難，你會選擇像敘里奧一樣「默默承擔」，還是「主動和家人溝通找出兩全其美的方法」？請寫下你的理由。</div>
+        <div class="blank-line"></div>
+        <div class="blank-line"></div>
+        <div class="blank-line"></div>
+      </div>
+    </section>
+
+    <section class="answer-page hidden" id="ans-sec">
+      <h2>教師參考解答（第二頁）</h2>
+      <p><strong>一、重點語詞十詞精練：</strong></p>
+      <p>1. <strong>A</strong>（拮据）　2. <strong>B</strong>（叫苦連天）　3. <strong>C</strong>（固執己見）　4. <strong>D</strong>（躡手躡腳）　5. <strong>E</strong>（判若兩人）</p>
+      <p>6. <strong>F</strong>（助一臂之力）　7. <strong>G</strong>（心如刀割）　8. <strong>H</strong>（徒然）　9. <strong>I</strong>（情不自禁）　10. <strong>J</strong>（恍然）</p>
+      <p><strong>二、敘里奧的祕密行動與父子心情對照表（參考方向）：</strong></p>
+      <ul>
+        <li><strong>1. 拒絕幫忙：</strong>不固執爭辯，決定趁夜深人靜偷偷替爸爸抄寫訂單。</li>
+        <li><strong>2. 半夜代抄：</strong>看見爸爸開心而受鼓舞，雖然睡眠不足、白天疲憊，仍咬牙堅持。</li>
+        <li><strong>3. 誤會與真相：</strong>被責備時心如刀割卻忍住不說，最後真相大白，父子彼此體諒、相擁而泣。</li>
+      </ul>
+      <p><strong>三、閱讀理解與品格思考：</strong></p>
+      <p>1. <strong>(B)</strong>　2. <strong>(B)</strong></p>
+      <p>3. <strong>簡答參考：</strong>兩種選擇皆可，重點在於能體會家人之間的愛與體諒，並說明「如何在兼顧自己課業與分擔家務之間取得平衡」。</p>
+    </section>
+  </main>
+
+  <script>
+    const ansSec = document.getElementById('ans-sec');
+    document.getElementById('toggle-ans').addEventListener('click', () => {
+      ansSec.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

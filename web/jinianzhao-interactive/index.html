@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紀念照（向田邦子）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --card: #FFFDF8;
+      --fg: #1C1A17;
+      --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16);
+      --accent: #C83E2B;
+      --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43;
+      --ok-soft: rgba(31, 110, 67, 0.11);
+      --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+
+    .hero {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;
+    }
+    .hero-tag { font-size: 0.88rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.2; letter-spacing: 0.04em; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 6px;
+      padding: 8px 14px; font-size: 0.9rem; font-weight: 700;
+    }
+    .stat-pill span { color: var(--accent); }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; font-size: 1rem; font-weight: 700; text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tab-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .tab-btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before { content: ""; width: 8px; height: 22px; background: var(--accent); display: inline-block; }
+
+    .reading-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .reading-grid { grid-template-columns: 1fr; } }
+
+    .text-passage {
+      font-size: 1.08rem; line-height: 2; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vocab-token {
+      background: #FFF; border: 1.5px solid var(--fg); border-radius: 5px;
+      padding: 1px 7px; margin: 0 2px; font-size: inherit; font-weight: 700;
+      display: inline-block; line-height: 1.45;
+    }
+    .vocab-token:hover { border-color: var(--accent); color: var(--accent); }
+    .vocab-token[aria-pressed="true"] { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .detail-box { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; align-self: start; }
+    .detail-word { font-size: 1.75rem; font-weight: 800; color: var(--accent); }
+    .detail-badge {
+      display: inline-block; font-size: 0.85rem; font-weight: 700;
+      padding: 3px 10px; border: 1px solid var(--fg); border-radius: 4px;
+    }
+    .detail-mean { font-size: 1.12rem; font-weight: 700; }
+    .detail-note {
+      font-size: 0.98rem; color: var(--muted); background: var(--bg);
+      padding: 12px 14px; border-radius: 6px; border: 1px dashed var(--line);
+    }
+
+    .stage-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+    .svg-stage {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 360px;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 8px; }
+    .stage-step-btn {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.96rem;
+    }
+    .stage-step-btn[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .stage-caption {
+      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--fg);
+      background: var(--card); border-radius: 6px;
+    }
+    .stage-nav { display: flex; gap: 10px; margin-top: 12px; }
+    .toggle-btn {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: 6px;
+      padding: 8px 16px; font-size: 0.95rem; font-weight: 700;
+    }
+    .primary-btn {
+      background: var(--accent); color: #FFF; border: none; border-radius: 6px;
+      padding: 10px 18px; font-size: 0.98rem; font-weight: 700;
+    }
+    .primary-btn:disabled, .toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .struct-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .struct-tabs { grid-template-columns: 1fr; } }
+    .el-btn {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 12px 10px; text-align: center; font-weight: 700;
+    }
+    .el-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .struct-detail {
+      padding: 18px 20px; background: var(--bg); border-left: 4px solid var(--accent);
+      border-radius: 4px; font-size: 1.05rem;
+    }
+    .sense-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    @media (max-width: 760px) { .sense-grid { grid-template-columns: 1fr; } }
+    .sense-box { border: 1.5px solid var(--line); border-radius: 6px; padding: 16px; background: var(--bg); }
+    .sense-tag { font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 10px; }
+    .opt-btn {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line);
+      border-radius: 6px; padding: 14px 18px; font-size: 1.02rem;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--fg); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--warn-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback-box {
+      margin-top: 16px; padding: 16px 18px; border-radius: 6px;
+      border-left: 4px solid var(--fg); background: var(--bg); display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+    .score-summary { text-align: center; padding: 28px 16px; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 第十一課互動學習網</div>
+        <h1>《紀念照》向田邦子（張秋明譯）</h1>
+        <p class="hero-sub">點擊課文詞語探索字義、演練鎂光燈底片定格瞬間，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文點讀與詞語</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-stage" id="tab-stage">2. 時光底片模擬器</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 寫作手法與感官</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精讀（點擊框線詞語看解析）</h2>
+          <div class="text-passage">
+            <p>現在的人拍紀念照，喜歡<button class="vocab-token" data-key="勾肩搭背" aria-pressed="false">勾肩搭背</button>，露出燦爛的笑容；但從前可不是這樣，拍照是一件非常<button class="vocab-token" data-key="隆重" aria-pressed="false">隆重</button>嚴肅的事，誰要是嘻皮笑臉，一定會挨長輩一頓斥責。</p>
+            <p>我小學五年級那年春天，全家住在日本鹿兒島的平之町。有一天，父親宣布要在家門口的玄關前拍一張全家福紀念照。大家興奮得不得了，母親<button class="vocab-token" data-key="翻箱倒櫃" aria-pressed="false">翻箱倒櫃</button>找出印有家徽的正式和服，幫每個人打扮得齊齊整整。</p>
+            <p>偏偏就在拍照前夕，我的鼻頭上突然冒出了一顆又紅又腫的青春痘。正值愛美年紀的我，急得像<button class="vocab-token" data-key="熱鍋上的螞蟻" aria-pressed="false">熱鍋上的螞蟻</button>，拿著小鏡子看了一遍又一遍，又是用冷水敷，又是<button class="vocab-token" data-key="央求" aria-pressed="false">央求</button>母親幫我塗藥。父親看見我不斷照鏡子，生氣的<button class="vocab-token" data-key="厲聲斥責" aria-pressed="false">厲聲斥責</button>：「又不是要拍你的大鼻子，照什麼照！」母親連忙在一旁<button class="vocab-token" data-key="打圓場" aria-pressed="false">打圓場</button>，私下悄悄安慰我：「別難過，拍照時我跟師傅說一聲，請他在底片上動點手腳修掉就好。」</p>
+            <p>拍照當天，氣氛既緊張又忙亂。年幼的小妹妹在庭院裡跑來跑去，不小心在石階上摔了一跤，哇哇大哭，母親趕緊拿出手帕幫她擦眼淚、擤鼻涕。父親<button class="vocab-token" data-key="板著" aria-pressed="false">板著</button>一張威嚴的臉孔，雙手抱胸，站在玄關中央。</p>
+            <p>攝影師扛著笨重的大型相機，頭鑽進黑色的布幔裡，忙進忙出調整鏡頭，手上還舉著像平底鍋一樣、裝滿鎂粉的鎂光燈。那副滑稽古怪的模樣，讓站在一旁的弟弟忍不住<button class="vocab-token" data-key="噗哧" aria-pressed="false">噗哧</button>一聲笑了出來。父親立刻怒目瞪了過去，弟弟嚇得趕緊用袖口捂住嘴巴，雙手握拳死命忍住笑意。</p>
+            <p>「看這裡！一、二、三！」攝影師一拉引信，只聽見「砰」的一聲巨響，濃白煙霧伴隨著耀眼的鎂光閃爍而起，我們的身影就這樣被<button class="vocab-token" data-key="定格" aria-pressed="false">定格</button>在底片之中。</p>
+            <p>多年過去了，那張泛黃的照片至今仍擺在我的<button class="vocab-token" data-key="案頭" aria-pressed="false">案頭</button>。相片裡，弟弟的雙手依然緊緊握拳，強忍著笑意；背景依稀可見櫻島火山的輪廓。每當我看著這張老照片，空氣中彷彿又飄來故鄉鹿兒島那股清甜的橘子和枇杷香，那是童年最溫暖的記憶，也是家人之間永遠剪不斷的<button class="vocab-token" data-key="牽絆" aria-pressed="false">牽絆</button>。</p>
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語與修辭放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word" style="margin-top:8px;">請點選左側詞語</div>
+            <p class="detail-mean" style="margin-top:8px;">點擊課文中任何一個框起來的詞語，這裡就會顯示字義、修辭技巧與賞析重點。</p>
+            <div class="detail-note" style="margin-top:10px;">例如：點選「熱鍋上的螞蟻」或「打圓場」，看看作者怎麼把人物心情寫活！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Time Film Simulator -->
+    <section class="panel" id="panel-stage" role="tabpanel" aria-labelledby="tab-stage">
+      <div class="card">
+        <h2 class="section-title">時光底片模擬器：重溫拍全家福的 6 個關鍵瞬間</h2>
+        <div class="stage-grid">
+          <div class="svg-stage">
+            <svg width="100%" viewBox="0 0 640 360" fill="none" aria-label="紀念照關鍵場景示意圖">
+              <rect x="20" y="20" width="600" height="320" rx="10" stroke="#1C1A17" stroke-width="2" fill="#FFFDF8"/>
+              <!-- Scene visual container -->
+              <g id="scene-0">
+                <rect x="70" y="85" width="220" height="190" rx="8" stroke="#1C1A17" stroke-width="2.5" fill="#F6F1E7"/>
+                <text x="180" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="#1C1A17">現在拍照</text>
+                <text x="180" y="185" text-anchor="middle" font-size="18" fill="#5E584F">勾肩搭背 · 露出燦笑</text>
+                <rect x="350" y="85" width="220" height="190" rx="8" stroke="#C83E2B" stroke-width="3" fill="rgba(200,62,43,0.10)"/>
+                <text x="460" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="#C83E2B">從前拍照</text>
+                <text x="460" y="185" text-anchor="middle" font-size="18" fill="#1C1A17">隆重嚴肅 · 禁止嘻笑</text>
+              </g>
+              <g id="scene-1" style="display:none">
+                <rect x="200" y="65" width="240" height="230" rx="14" stroke="#1C1A17" stroke-width="3" fill="#F6F1E7"/>
+                <circle cx="320" cy="175" r="65" stroke="#1C1A17" stroke-width="3" fill="#FFFDF8"/>
+                <circle cx="298" cy="170" r="5" fill="#1C1A17"/>
+                <circle cx="342" cy="170" r="5" fill="#1C1A17"/>
+                <circle cx="320" cy="192" r="11" fill="#C83E2B"/>
+                <circle cx="320" cy="192" r="18" stroke="#C83E2B" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="320" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#C83E2B">鼻頭青春痘！急得像熱鍋上的螞蟻</text>
+              </g>
+              <g id="scene-2" style="display:none">
+                <rect x="65" y="80" width="235" height="200" rx="8" stroke="#1C1A17" stroke-width="2.5" fill="#F6F1E7"/>
+                <text x="182" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#1C1A17">嚴父斥責</text>
+                <text x="182" y="175" text-anchor="middle" font-size="17" fill="#5E584F">「又不是要拍你的大鼻子，</text>
+                <text x="182" y="205" text-anchor="middle" font-size="17" fill="#5E584F">照什麼照！」</text>
+                <rect x="340" y="80" width="235" height="200" rx="8" stroke="#C83E2B" stroke-width="3" fill="rgba(200,62,43,0.10)"/>
+                <text x="457" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#C83E2B">慈母打圓場</text>
+                <text x="457" y="175" text-anchor="middle" font-size="17" fill="#1C1A17">「請師傅在底片上</text>
+                <text x="457" y="205" text-anchor="middle" font-size="17" fill="#1C1A17">動手腳修掉就好。」</text>
+              </g>
+              <g id="scene-3" style="display:none">
+                <rect x="80" y="95" width="220" height="175" rx="8" stroke="#C83E2B" stroke-width="2.5" fill="rgba(200,62,43,0.08)"/>
+                <text x="190" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#C83E2B">小妹妹摔跤大哭</text>
+                <text x="190" y="190" text-anchor="middle" font-size="17" fill="#1C1A17">母親擦眼淚、擤鼻涕</text>
+                <rect x="340" y="95" width="220" height="175" rx="8" stroke="#1C1A17" stroke-width="2.5" fill="#F6F1E7"/>
+                <text x="450" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#1C1A17">父親站玄關中央</text>
+                <text x="450" y="190" text-anchor="middle" font-size="17" fill="#5E584F">板著臉孔、雙手抱胸</text>
+              </g>
+              <g id="scene-4" style="display:none">
+                <line x1="210" y1="205" x2="165" y2="305" stroke="#1C1A17" stroke-width="4"/>
+                <line x1="210" y1="205" x2="210" y2="308" stroke="#1C1A17" stroke-width="4"/>
+                <line x1="210" y1="205" x2="255" y2="305" stroke="#1C1A17" stroke-width="4"/>
+                <path d="M130,155 L195,155 L188,215 L115,228 Z" fill="#1C1A17"/>
+                <rect x="180" y="145" width="75" height="65" stroke="#1C1A17" stroke-width="3" fill="#FFFDF8"/>
+                <circle cx="262" cy="177" r="14" stroke="#1C1A17" stroke-width="3" fill="#E8DFCE"/>
+                <line x1="310" y1="130" x2="310" y2="210" stroke="#1C1A17" stroke-width="3.5"/>
+                <polygon points="285,130 335,130 325,142 295,142" fill="#1C1A17"/>
+                <polygon points="310,65 326,102 365,92 335,118 358,148 318,132 290,158 298,122 260,108 298,100" fill="#C83E2B" opacity="0.25" stroke="#C83E2B" stroke-width="2.5"/>
+                <text x="475" y="155" text-anchor="middle" font-size="24" font-weight="700" fill="#C83E2B">「砰！」鎂光閃爍</text>
+                <text x="475" y="195" text-anchor="middle" font-size="18" fill="#1C1A17">弟弟捂嘴握拳忍笑</text>
+              </g>
+              <g id="scene-5" style="display:none">
+                <rect x="120" y="65" width="400" height="230" rx="6" stroke="#1C1A17" stroke-width="3" fill="#EFE6D2"/>
+                <path d="M140,245 L245,145 L290,158 L355,112 L425,168 L500,245 Z" fill="rgba(28,26,23,0.14)" stroke="#1C1A17" stroke-width="2.5"/>
+                <text x="355" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#1C1A17">櫻島火山</text>
+                <text x="320" y="278" text-anchor="middle" font-size="18" font-weight="700" fill="#C83E2B">飄來清甜的橘子和枇杷香</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="step-list" id="stage-steps">
+              <button class="stage-step-btn" data-step="0" aria-current="step"><span>第 1 幕：今昔拍照大不同</span><span>開頭</span></button>
+              <button class="stage-step-btn" data-step="1"><span>第 2 幕：鼻頭冒出大青春痘</span><span>插曲</span></button>
+              <button class="stage-step-btn" data-step="2"><span>第 3 幕：嚴父斥責 vs 慈母安慰</span><span>對比</span></button>
+              <button class="stage-step-btn" data-step="3"><span>第 4 幕：妹妹摔跤、父親板臉</span><span>現場</span></button>
+              <button class="stage-step-btn" data-step="4"><span>第 5 幕：鎂光燈「砰！」定格瞬間</span><span>高潮</span></button>
+              <button class="stage-step-btn" data-step="5"><span>第 6 幕：泛黃照片與故鄉果香</span><span>結尾</span></button>
+            </div>
+            <div class="stage-caption" id="stage-caption"></div>
+            <div class="stage-nav">
+              <button class="toggle-btn" id="prev-step">上一幕</button>
+              <button class="primary-btn" id="next-step">下一幕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Structure & Senses -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">向田邦子的寫作秘訣：點選主題看拆解</h2>
+        <div class="struct-tabs">
+          <button class="el-btn" data-el="flashback" aria-pressed="true">① 今昔對比與倒敘法</button>
+          <button class="el-btn" data-el="parents" aria-pressed="false">② 嚴父與慈母的刻畫</button>
+          <button class="el-btn" data-el="theme" aria-pressed="false">③ 結尾：由物及情</button>
+        </div>
+        <div class="struct-detail" id="el-detail"></div>
+
+        <h3 style="margin-top: 22px; font-size: 1.1rem;">課文裡的「多重感官摹寫」</h3>
+        <div class="sense-grid">
+          <div class="sense-box">
+            <div class="sense-tag">視覺摹寫</div>
+            <p>又紅又腫的青春痘、黑色布幔、耀眼的鎂光與濃白煙霧、泛黃照片裡的櫻島火山。</p>
+          </div>
+          <div class="sense-box">
+            <div class="sense-tag">聽覺摹寫</div>
+            <p>小妹妹「哇哇大哭」、弟弟「噗哧一聲」笑出來、鎂光燈「砰」的一聲巨響。</p>
+          </div>
+          <div class="sense-box" style="border-color: var(--accent);">
+            <div class="sense-tag">嗅覺／味覺聯想</div>
+            <p>看著老照片，空氣中彷彿飄來故鄉鹿兒島那股「清甜的橘子和枇杷香」，將記憶寫得立體動人。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = {
+      "勾肩搭背": { badge: "四字詞語", mean: "彼此用手搭在對方的肩膀或背部", note: "形容現在人拍照時輕鬆、親密無拘束的姿態，與下文從前的「隆重嚴肅」形成對比。" },
+      "隆重": { badge: "形容詞", mean: "盛大而莊重", note: "從前拍照機會難得，需要全家人穿正式和服、在玄關集合，因此格外莊重。" },
+      "翻箱倒櫃": { badge: "成語", mean: "打開箱子、翻動櫃子，形容到處仔細翻找", note: "寫出母親為了全家福慎重其事，特地找出壓箱底的家徽正式和服。" },
+      "熱鍋上的螞蟻": { badge: "譬喻修辭・俗諺", mean: "形容心裡非常焦急、坐立不安的樣子", note: "正值愛美年紀的五年級女生，拍照前夕鼻頭冒痘，用這個譬喻生動傳達她的著急。" },
+      "央求": { badge: "動詞", mean: "懇切地請求、拜託", note: "比「要求」更帶有撒嬌、迫切希望母親幫忙塗藥的語氣。" },
+      "厲聲斥責": { badge: "四字詞語", mean: "用嚴厲的聲音大聲責備", note: "父親說「又不是要拍你的大鼻子，照什麼照！」，展現傳統嚴父的性格。" },
+      "打圓場": { badge: "慣用語", mean: "從中調解，化解雙方的僵局或尷尬", note: "父親生氣時，母親趕緊出面緩和氣氛，並私下安慰女兒，顯出細膩的母愛。" },
+      "板著": { badge: "動詞", mean: "臉部表情嚴肅、不露出笑容", note: "搭配「雙手抱胸，站在玄關中央」，短短幾個字就畫出父親威嚴的站姿。" },
+      "噗哧": { badge: "狀聲詞", mean: "形容忍不住笑出來的聲音", note: "看到攝影師鑽進黑布幔、舉著平底鍋般鎂光燈的滑稽模樣，弟弟一時沒忍住笑出聲。" },
+      "定格": { badge: "動詞", mean: "把活動的畫面固定在某個瞬間", note: "象徵那張底片把全家人當下的緊張、忍笑與童年永遠保存了下來。" },
+      "案頭": { badge: "名詞", mean: "書桌或工作桌的上方", note: "泛黃照片多年來仍擺在作者書桌前，代表這份家人記憶一直陪伴著她。" },
+      "牽絆": { badge: "名詞", mean: "情感上的緊密相連與掛念", note: "全課核心字眼：照片定格的不只是影像，更是家人之間永遠剪不斷的深厚感情。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word" style="margin-top:8px;">${key}</div>
+          <p class="detail-mean" style="margin-top:8px;">釋義：${item.mean}</p>
+          <div class="detail-note" style="margin-top:10px;"><strong>賞析線索：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    const STAGE_CAPTIONS = [
+      "<strong>觀察重點：</strong>作者第一段先用「現在」對比「從前」，讓六年級同學馬上理解為什麼拍一張照會讓全家這麼緊張。",
+      "<strong>觀察重點：</strong>拍照前夕偏偏冒出大青春痘！「熱鍋上的螞蟻」把愛美少女焦急的心情寫得活靈活現。",
+      "<strong>觀察重點：</strong>父親的「厲聲斥責」對比母親的「打圓場與悄悄安慰」，一個嚴肅剛直、一個溫柔細膩。",
+      "<strong>觀察重點：</strong>小妹妹摔跤哭鬧、母親忙著擦眼淚，父親卻像雕像一樣雙手抱胸板著臉——動靜對比很有畫面感！",
+      "<strong>觀察重點：</strong>攝影師鑽黑布幔、舉平底鍋般的鎂光燈，害弟弟噗哧笑出又緊握雙拳忍住，「砰」一聲成為永恆畫面。",
+      "<strong>觀察重點：</strong>多年後看著泛黃照片，不但看見緊握雙拳的弟弟與櫻島火山，還彷彿聞到鹿兒島清甜的橘子和枇杷香！"
+    ];
+
+    let curStep = 0;
+    const stepBtns = document.querySelectorAll(".stage-step-btn");
+    const prevStepBtn = document.getElementById("prev-step");
+    const nextStepBtn = document.getElementById("next-step");
+
+    function renderStage(idx) {
+      curStep = idx;
+      stepBtns.forEach((b, i) => b.setAttribute("aria-current", i === idx ? "step" : "false"));
+      for (let i = 0; i < 6; i++) {
+        document.getElementById(`scene-${i}`).style.display = i === idx ? "block" : "none";
+      }
+      document.getElementById("stage-caption").innerHTML = STAGE_CAPTIONS[idx];
+      prevStepBtn.disabled = idx === 0;
+      nextStepBtn.disabled = idx === 5;
+    }
+
+    stepBtns.forEach(b => b.addEventListener("click", () => renderStage(Number(b.dataset.step))));
+    prevStepBtn.addEventListener("click", () => { if (curStep > 0) renderStage(curStep - 1); });
+    nextStepBtn.addEventListener("click", () => { if (curStep < 5) renderStage(curStep + 1); });
+    renderStage(0);
+
+    const STRUCT_INFO = {
+      flashback: "<strong>① 今昔對比與倒敘法</strong><br>先寫「現在拍照勾肩搭背燦笑」，再對比「從前非常隆重嚴肅」，接著用「小學五年級那年春天」拉回童年回憶，結構流暢自然。",
+      parents: "<strong>② 嚴父與慈母的性格對比</strong><br>父親從頭到尾展現一家之主的威嚴（斥責照鏡子、板臉抱胸、怒目瞪弟弟）；母親則是全家的潤滑劑（找和服、打圓場安慰、幫妹妹擦眼淚）。",
+      theme: "<strong>③ 結尾：由物及情，餘韻無窮</strong><br>從案頭上的一張泛黃照片，帶出弟弟握拳的細節與櫻島火山，最後用「清甜的橘子和枇杷香」收尾，點出「家人之間永遠剪不斷的牽絆」。"
+    };
+
+    document.getElementById("el-detail").innerHTML = STRUCT_INFO.flashback;
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = STRUCT_INFO[btn.dataset.el];
+      });
+    });
+
+    const QUESTIONS = [
+      {
+        q: "1. 課文〈紀念照〉中：「正值愛美年紀的我，急得像熱鍋上的螞蟻。」這句話運用了哪一種修辭法？",
+        opts: ["擬人法", "譬喻法", "排比法", "設問法"],
+        ans: 1,
+        why: "句中有喻詞「像」，把焦急的「我」比喻成「熱鍋上的螞蟻」，屬於明喻（譬喻修辭），生動寫出坐立不安的心情。"
+      },
+      {
+        q: "2. 拍照前夕，父親說「又不是要拍你的大鼻子，照什麼照！」，母親卻悄悄說「請師傅在底片上動點手腳修掉就好」。這段對話主要展現什麼？",
+        opts: [
+          "父親不懂攝影，母親則是專業攝影師",
+          "父親與母親性格不同：父親嚴肅剛直，母親溫柔體貼且善於打圓場",
+          "全家其實都不想拍這張全家福照片",
+          "作者的鼻子真的比一般人大很多"
+        ],
+        ans: 1,
+        why: "作者透過父母對同一件事（鼻頭長痘）截然不同的反應，鮮明刻畫出嚴父的威嚴與慈母體貼安撫的溫柔。"
+      },
+      {
+        q: "3. 拍照時，為什麼弟弟會忍不住「噗哧」一聲笑出來？",
+        opts: [
+          "因為小妹妹跌倒時表情太可愛",
+          "因為看見姐姐鼻頭上的紅色青春痘",
+          "因為攝影師鑽進黑布幔、舉著像平底鍋一樣的鎂光燈，模樣滑稽古怪",
+          "因為父親在玄關前講了一個好笑的笑話"
+        ],
+        ans: 2,
+        why: "課文第五段寫到：攝影師頭鑽進黑布幔忙進忙出，手上舉著像平底鍋一樣的鎂光燈，「那副滑稽古怪的模樣，讓站在一旁的弟弟忍不住噗哧一聲笑了出來」。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈紀念照〉課文的解說「有誤」？",
+        opts: [
+          "小安：母親「翻箱倒櫃」找出家徽和服，表示這場拍照儀式非常正式慎重。",
+          "小樂：最後照片洗出來，弟弟在照片裡露出了燦爛的露齒笑容。",
+          "小晴：這篇文章開頭用「現在」和「從前」做對比，引出小學五年級的回憶。",
+          "小傑：課文結尾寫到橘子和枇杷香，是把視覺記憶延伸到嗅覺與味覺聯想。"
+        ],
+        ans: 1,
+        why: "課文第七段明確寫到：「相片裡，弟弟的雙手依然緊緊握拳，強忍著笑意」，並沒有露出燦爛的笑容喔！"
+      },
+      {
+        q: "5. 在這張多年後仍擺在案頭的老照片裡，除了家人的身影之外，背景還能看見哪一個地方的地標輪廓？",
+        opts: ["富士山", "櫻島火山", "東京鐵塔", "阿里山"],
+        ans: 1,
+        why: "作者小學五年級時住在日本鹿兒島的平之町，課文第七段寫到「背景依稀可見櫻島火山的輪廓」。"
+      },
+      {
+        q: "6. 向田邦子在〈紀念照〉結尾說：「空氣中彷彿又飄來故鄉鹿兒島那股清甜的橘子和枇杷香」，這樣寫的主要用意是什麼？",
+        opts: [
+          "提醒大家拍照前要先吃橘子和枇杷補充體力",
+          "說明當時攝影師在鎂粉裡加入了水果香料",
+          "透過溫暖的故鄉氣味聯想，烘托出童年記憶與家人之間永遠剪不斷的牽絆",
+          "抱怨多年後老照片已經受潮發霉了"
+        ],
+        ans: 2,
+        why: "作者借由「看老照片」聯想到故鄉清甜的果香，將感官記憶與親情結合，讓文章結尾充滿溫暖餘韻。"
+      }
+    ];
+
+    let qIdx = 0, score = 0, answered = false, bestScore = null;
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function bindNext() {
+      document.getElementById("q-next").addEventListener("click", () => {
+        if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+      });
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box"; fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      document.querySelectorAll(".opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太厲害了！你已經完全讀懂〈紀念照〉的人物情感與寫作手法！"
+        : score >= 4 ? "表現很棒！可以再點選「課文點讀」複習一下容易混淆的細節。"
+        : "別氣餒！先到「時光底片模擬器」重溫一遍故事，再來挑戰一次吧！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0; score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress"><span id="q-counter"></span><span id="q-score-live"></span></div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        bindNext();
+        loadQuestion();
+      });
+    }
+
+    bindNext();
+    loadQuestion();
+  </script>
+</body>
+</html>

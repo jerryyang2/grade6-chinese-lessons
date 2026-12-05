@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火燒連環船（三國演義）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7; --card: #FFFDF8; --fg: #1C1A17; --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16); --accent: #C83E2B; --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43; --ok-soft: rgba(31, 110, 67, 0.11); --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg); font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65; min-height: 100vh;
+    }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .hero {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;
+    }
+    .hero-tag { font-size: 0.88rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.2; letter-spacing: 0.04em; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      border: 1px solid var(--line); background: var(--bg); border-radius: 6px;
+      padding: 8px 14px; font-size: 0.9rem; font-weight: 700;
+    }
+    .stat-pill span { color: var(--accent); }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; font-size: 1rem; font-weight: 700; text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tab-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .tab-btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before { content: ""; width: 8px; height: 22px; background: var(--accent); display: inline-block; }
+
+    .reading-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .reading-grid { grid-template-columns: 1fr; } }
+    .text-passage {
+      font-size: 1.05rem; line-height: 1.98; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vocab-token {
+      background: #FFF; border: 1.5px solid var(--fg); border-radius: 5px;
+      padding: 1px 7px; margin: 0 2px; font-size: inherit; font-weight: 700;
+      display: inline-block; line-height: 1.45;
+    }
+    .vocab-token:hover { border-color: var(--accent); color: var(--accent); }
+    .vocab-token[aria-pressed="true"] { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .detail-box { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; align-self: start; }
+    .detail-word { font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+    .detail-badge { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border: 1px solid var(--fg); border-radius: 4px; }
+    .detail-mean { font-size: 1.12rem; font-weight: 700; }
+    .detail-note { font-size: 0.98rem; color: var(--muted); background: var(--bg); padding: 12px 14px; border-radius: 6px; border: 1px dashed var(--line); }
+
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .svg-stage {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 340px;
+    }
+    .lab-group { margin-bottom: 16px; }
+    .lab-label { font-weight: 700; margin-bottom: 8px; font-size: 1rem; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-btn {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 10px 14px; font-size: 0.95rem; font-weight: 700;
+    }
+    .choice-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .primary-btn {
+      background: var(--accent); color: #FFF; border: none; border-radius: 6px;
+      padding: 12px 20px; font-size: 1rem; font-weight: 700;
+    }
+    .lab-result { margin-top: 14px; padding: 16px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); }
+    .lab-result.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .lab-result.err { border-left-color: var(--accent); background: var(--warn-soft); }
+
+    .struct-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 760px) { .struct-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .el-btn {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 12px 10px; text-align: center; font-weight: 700;
+    }
+    .el-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .struct-detail { padding: 18px 20px; background: var(--bg); border-left: 4px solid var(--accent); border-radius: 4px; font-size: 1.05rem; }
+
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 10px; }
+    .opt-btn {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line);
+      border-radius: 6px; padding: 14px 18px; font-size: 1.02rem;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--fg); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--warn-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback-box { margin-top: 16px; padding: 16px 18px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+    .score-summary { text-align: center; padding: 28px 16px; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 第九課互動學習網</div>
+        <h1>《火燒連環船》改寫自羅貫中《三國演義》</h1>
+        <p class="hero-sub">點擊課文成語、親手操作赤壁戰術沙盤模擬，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文精讀與詞語</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" id="tab-lab">2. 赤壁戰術沙盤</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 智謀與人物拆解</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精讀（點擊框線詞語看解析）</h2>
+          <div class="text-passage">
+            <p>東漢末年，曹操率領二十多萬大軍南下，想要消滅孫權和劉備。孫權和劉備組成聯軍，由周瑜擔任統帥，諸葛亮協助謀劃。面對軍力懸殊的強敵，正面交鋒如同<button class="vocab-token" data-key="以卵擊石" aria-pressed="false">以卵擊石</button>，周瑜和諸葛亮商議後，決定採取「火攻」之策。</p>
+            <p>然而，如何接近<button class="vocab-token" data-key="戒備森嚴" aria-pressed="false">戒備森嚴</button>的曹軍水寨放火，成了一大難題。東吳老將黃蓋<button class="vocab-token" data-key="自告奮勇" aria-pressed="false">自告奮勇</button>，提議使用「<button class="vocab-token" data-key="苦肉計" aria-pressed="false">苦肉計</button>」。周瑜下令重打黃蓋五十軍棍，黃蓋被打得<button class="vocab-token" data-key="皮開肉綻" aria-pressed="false">皮開肉綻</button>，隨後秘密送信詐降，曹操<button class="vocab-token" data-key="不疑有他" aria-pressed="false">不疑有他</button>，滿心歡喜答應接納。</p>
+            <p>這時，足智多謀的名士龐統向曹操獻策，將戰船用粗大鐵鍊鎖住並鋪上寬木板，士卒走在船上<button class="vocab-token" data-key="如履平地" aria-pressed="false">如履平地</button>。曹操大笑說寒冬只吹西北風，不懼火攻。</p>
+            <p><button class="vocab-token" data-key="萬事俱備，只欠東風" aria-pressed="false">萬事俱備，只欠東風</button>。周瑜因缺乏東南風而<button class="vocab-token" data-key="憂心忡忡" aria-pressed="false">憂心忡忡</button>。諸葛亮預料冬至氣候劇變，到了約定之夜，長江果然東南風大作。</p>
+            <p>黃蓋率領火船借著東南風，如<button class="vocab-token" data-key="離弦之箭" aria-pressed="false">離弦之箭</button>般衝入曹軍船隊。曹軍戰船全被鐵鍊鎖死，火勢順風蔓延，<button class="vocab-token" data-key="一發不可收拾" aria-pressed="false">一發不可收拾</button>。赤壁一戰，孫劉聯軍<button class="vocab-token" data-key="以寡擊眾" aria-pressed="false">以寡擊眾</button>，奠定了魏、蜀、吳三國鼎立的局面。</p>
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word" style="margin-top:8px;">請點選左側詞語</div>
+            <p class="detail-mean" style="margin-top:8px;">點擊課文中任何一個框起來的成語或詞語，這裡就會顯示釋義與戰術背景。</p>
+            <div class="detail-note" style="margin-top:10px;">例如：點選「苦肉計」或「萬事俱備，只欠東風」，看看它們在歷史故事中的由來！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Chibi Strategy Simulator -->
+    <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="card">
+        <h2 class="section-title">赤壁戰術沙盤：模擬孫劉聯軍如何以少勝多</h2>
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg width="100%" viewBox="0 0 500 320" fill="none" aria-label="赤壁長江沙盤示意圖">
+              <rect x="20" y="20" width="460" height="280" rx="10" stroke="#1C1A17" stroke-width="2" fill="#FFFDF8"/>
+              <text x="95" y="65" font-size="16" font-weight="700" fill="#1C1A17">西北岸（曹軍水寨）</text>
+              <text x="305" y="275" font-size="16" font-weight="700" fill="#C83E2B">東南岸（孫劉聯軍）</text>
+              <!-- Cao ships -->
+              <rect x="75" y="85" width="55" height="28" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+              <rect x="145" y="85" width="55" height="28" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+              <rect x="215" y="85" width="55" height="28" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+              <line id="sim-chain" x1="130" y1="99" x2="215" y2="99" stroke="#C83E2B" stroke-width="5" stroke-dasharray="6 4" style="display:none"/>
+              <!-- Wind arrow -->
+              <g id="sim-wind-nw">
+                <line x1="170" y1="135" x2="310" y2="225" stroke="#1C1A17" stroke-width="4"/>
+                <polygon points="320,232 296,227 308,210" fill="#1C1A17"/>
+                <text x="255" y="168" font-size="14" font-weight="700" fill="#1C1A17">西北風</text>
+              </g>
+              <g id="sim-wind-se" style="display:none">
+                <line x1="315" y1="225" x2="175" y2="135" stroke="#C83E2B" stroke-width="5"/>
+                <polygon points="165,128 190,132 178,150" fill="#C83E2B"/>
+                <text x="255" y="168" font-size="14" font-weight="700" fill="#C83E2B">東南風大作！</text>
+              </g>
+              <text id="sim-status" x="250" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#C83E2B">選擇「計謀」與「風向」後推演戰況</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="lab-group">
+              <div class="lab-label">步驟 1：聯軍採取什麼戰術？</div>
+              <div class="choice-row">
+                <button class="choice-btn" data-plan="direct" aria-pressed="true">正面交鋒硬拚</button>
+                <button class="choice-btn" data-plan="fire" aria-pressed="false">苦肉計＋連環計＋火船</button>
+              </div>
+            </div>
+            <div class="lab-group">
+              <div class="lab-label">步驟 2：等待哪一個風向？</div>
+              <div class="choice-row">
+                <button class="choice-btn" data-wind="nw" aria-pressed="true">寒冬常見的西北風</button>
+                <button class="choice-btn" data-wind="se" aria-pressed="false">冬至劇變的東南風</button>
+              </div>
+            </div>
+            <button class="primary-btn" id="run-sim-btn">開始推演赤壁戰況！</button>
+            <div class="lab-result" id="lab-result">
+              <strong>沙盤提示：</strong>曹軍在西北岸、聯軍在東南岸，風向與計謀缺一不可！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Characters & Strategy -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">關鍵人物與環環相扣的計謀</h2>
+        <div class="struct-tabs">
+          <button class="el-btn" data-el="huanggai" aria-pressed="true">黃蓋 · 苦肉計</button>
+          <button class="el-btn" data-el="pangtong" aria-pressed="false">龐統 · 連環計</button>
+          <button class="el-btn" data-el="zhuge" aria-pressed="false">諸葛亮 · 借東風</button>
+          <button class="el-btn" data-el="caocao" aria-pressed="false">曹操 · 致命盲點</button>
+        </div>
+        <div class="struct-detail" id="el-detail"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = {
+      "以卵擊石": { badge: "成語", mean: "拿蛋去碰石頭，比喻不自量力、強弱懸殊", note: "曹操有二十多萬大軍，孫劉聯軍兵力較少，若正面硬拚就像雞蛋撞石頭。" },
+      "戒備森嚴": { badge: "成語", mean: "防備非常嚴密謹慎", note: "曹軍水寨防守嚴密，直接開船衝過去只會被箭射退，因此需要黃蓋詐降。" },
+      "自告奮勇": { badge: "成語", mean: "主動要求承擔某項艱難或危險的任務", note: "老將黃蓋為了聯軍勝利，願意忍受皮肉之痛演出苦肉計。" },
+      "苦肉計": { badge: "計謀名稱", mean: "故意傷害自己的身體，藉此騙取敵人的信任", note: "三十六計之一，周瑜重打黃蓋五十軍棍，讓曹操深信黃蓋真的想投降。" },
+      "皮開肉綻": { badge: "成語", mean: "形容被打得非常慘重，皮膚裂開、肌肉露出", note: "寫出黃蓋挨打的真實慘狀，也解釋了為什麼曹操會深信不疑。" },
+      "不疑有他": { badge: "成語", mean: "完全沒有懷疑還有別的企圖或陰謀", note: "曹操看到黃蓋受重刑的證據，放下戒心答應接納。" },
+      "如履平地": { badge: "成語", mean: "像走在平坦的地面上一樣穩當（「履」是踩、走）", note: "鐵鍊鎖船並鋪上木板後，北方士兵不再暈船，走起來十分平穩。" },
+      "萬事俱備，只欠東風": { badge: "俗諺", mean: "一切條件都準備齊全了，只差最後一個關鍵條件", note: "出自赤壁之戰：火船、苦肉計、連環船都準備好了，只等東南風吹起！" },
+      "憂心忡忡": { badge: "成語", mean: "內心非常憂愁不安的樣子（「忡」讀 ㄔㄨㄥ）", note: "形容周瑜在開戰前因為遲遲等不到東南風而十分焦慮。" },
+      "離弦之箭": { badge: "譬喻修辭", mean: "比喻速度快得像剛射出弓弦的箭一樣", note: "形容火船借著強勁東南風衝向曹營時勢不可擋的速度。" },
+      "一發不可收拾": { badge: "成語", mean: "事情一旦發生便無法控制或挽回", note: "曹軍戰船被鐵鍊鎖死，火勢順風蔓延，想解也解不開。" },
+      "以寡擊眾": { badge: "成語", mean: "用少數兵力擊敗數量遠多於自己的敵人", note: "赤壁之戰是歷史上「以少勝多」的經典戰役，奠定了三國鼎立的局面。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word" style="margin-top:8px;">${key}</div>
+          <p class="detail-mean" style="margin-top:8px;">釋義：${item.mean}</p>
+          <div class="detail-note" style="margin-top:10px;"><strong>課文脈絡：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    // Strategy Simulator
+    let selPlan = "direct";
+    let selWind = "nw";
+    document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
+      selPlan = b.dataset.plan;
+      document.querySelectorAll("[data-plan]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      document.getElementById("sim-chain").style.display = selPlan === "fire" ? "block" : "none";
+    }));
+    document.querySelectorAll("[data-wind]").forEach(b => b.addEventListener("click", () => {
+      selWind = b.dataset.wind;
+      document.querySelectorAll("[data-wind]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      document.getElementById("sim-wind-nw").style.display = selWind === "nw" ? "block" : "none";
+      document.getElementById("sim-wind-se").style.display = selWind === "se" ? "block" : "none";
+    }));
+
+    document.getElementById("run-sim-btn").addEventListener("click", () => {
+      const st = document.getElementById("sim-status");
+      const res = document.getElementById("lab-result");
+      if (selPlan === "direct") {
+        st.textContent = "正面交鋒如同「以卵擊石」，聯軍慘敗！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>推演失敗：</strong>曹操率領二十多萬大軍，兵力懸殊，正面硬拚沒有勝算，必須改用火攻智取！";
+      } else if (selWind === "nw") {
+        st.textContent = "西北風把火吹回東南岸，燒到自己了！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>推演失敗：</strong>聯軍在東南岸、曹軍在西北岸，若吹西北風放火只會燒傷自己，必須等待「東南風大作」！";
+      } else {
+        st.textContent = "「火燒連環船」大獲全勝！奠定三國鼎立！";
+        res.className = "lab-result ok";
+        res.innerHTML = "<strong>推演成功！</strong>苦肉計讓黃蓋順利靠近，連環計把曹船鎖死無法逃脫，加上冬至夜東南風大作，火船衝陣大破曹軍，成功以寡擊眾！";
+      }
+    });
+
+    const CHAR_INFO = {
+      huanggai: "<strong>黃蓋（苦肉計）</strong><br>主動「自告奮勇」在軍事會議跟周瑜唱反調，甘願挨打五十軍棍到皮開肉綻，讓曹操深信他是真心投降，取得接近曹營水寨的關鍵機會。",
+      pangtong: "<strong>龐統（連環計）</strong><br>看準北方曹軍不習水性、暈船嘔吐的弱點，獻策將戰船三十或五十艘一列用鐵鍊鎖死。表面上幫曹軍「如履平地」，其實是讓戰船在火攻時無法分散逃生！",
+      zhuge: "<strong>諸葛亮（借東風／預測天時）</strong><br>博通天文地理，早已預料冬至前後長江氣候會出現劇變，解除周瑜的憂心忡忡，在約定之夜準時迎來強勁東南風。",
+      caocao: "<strong>曹操（致命盲點：過度自信）</strong><br>雖然兵力二十多萬佔盡優勢，卻接連中了苦肉計與連環計；當幕僚提醒小心火攻時，他竟得意大笑寒冬只有西北風，忽略了天氣變化，最終倉皇北逃。"
+    };
+    document.getElementById("el-detail").innerHTML = CHAR_INFO.huanggai;
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = CHAR_INFO[btn.dataset.el];
+      });
+    });
+
+    const QUESTIONS = [
+      {
+        q: "1. 課文提到周瑜和諸葛亮面對二十多萬曹軍，正面交鋒如同「以卵擊石」。請問「以卵擊石」在這裡的意思是什麼？",
+        opts: ["把石頭當成雞蛋來保護", "雙方兵力懸殊，弱小的一方硬拚必敗", "軍隊裡的食物只剩下雞蛋", "戰船像雞蛋一樣堅固"],
+        ans: 1,
+        why: "「以卵擊石」比喻不自量力、強弱懸殊。孫劉聯軍兵力遠少於曹操大軍，正面交鋒一定會失敗，因此改採火攻。"
+      },
+      {
+        q: "2. 為什麼黃蓋要故意與周瑜唱反調、甘願被重打五十軍棍？",
+        opts: [
+          "因為黃蓋真的討厭周瑜，想報復他",
+          "為了演一齣「苦肉計」，讓曹操看見他確實受重刑而相信他是真心投降",
+          "因為黃蓋忘記軍事會議的內容",
+          "為了測試軍棍的材質堅不堅固"
+        ],
+        ans: 1,
+        why: "曹軍水寨戒備森嚴，黃蓋用苦肉計打得皮開肉綻，曹操才不疑有他，讓黃蓋的火船能順利靠近曹營。"
+      },
+      {
+        q: "3. 龐統建議曹操把戰船用粗大鐵鍊鎖住，曹操為什麼立刻「大喜」並下令照辦？",
+        opts: [
+          "因為曹操想幫船隻做裝飾比賽",
+          "因為北方士兵不習水性、暈眩嘔吐，鎖船後走在上面「如履平地」，解決了暈船問題",
+          "因為這樣可以省下划槳的力氣",
+          "因為曹操想讓孫劉聯軍容易進攻"
+        ],
+        ans: 1,
+        why: "曹軍將士多為北方人，不習水性，戰船在風浪中顛簸導致戰力大損；鎖船後果然不再暈船，讓曹操得意忘形。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈火燒連環船〉的說法「有誤」？",
+        opts: [
+          "小宇：曹操聽幕僚提醒火攻時，大笑認為寒冬只吹西北風，聯軍放火只會燒到自己。",
+          "小晴：「萬事俱備，只欠東風」是指一切條件都準備好，只差最後的東南風。",
+          "小豪：黃蓋的火船借著強勁西北風，像離弦之箭一樣衝進曹軍船隊。",
+          "小涵：赤壁之戰是孫劉聯軍「以寡擊眾、以少勝多」的經典戰役。"
+        ],
+        ans: 2,
+        why: "聯軍在東南岸、曹軍在西北岸，黃蓋是借著冬至夜大作的「東南風」（不是西北風）衝入曹軍船隊喔！"
+      },
+      {
+        q: "5. 課文裡「火船借著強勁的東南風，如離弦之箭般衝入曹軍船隊」，這句話運用了哪一種修辭技巧？",
+        opts: ["設問法", "譬喻法", "擬人法", "排比法"],
+        ans: 1,
+        why: "句中有喻詞「如」，把火船衝向曹營的極快速度比喻成「離弦之箭」，屬於譬喻修辭。"
+      },
+      {
+        q: "6. 赤壁一戰「火燒連環船」在歷史上帶來了什麼重大影響？",
+        opts: [
+          "曹操成功統一天下，消滅了孫權和劉備",
+          "重創曹軍，瓦解曹操統一天下的企圖，並奠定魏、蜀、吳三國鼎立的局面",
+          "東漢從此恢復和平，再也沒有戰爭",
+          "周瑜和諸葛亮決定搬到北方居住"
+        ],
+        ans: 1,
+        why: "課文末段明確指出：赤壁之戰重創曹軍，徹底瓦解曹操統一天下的企圖，也奠定了魏、蜀、吳三國鼎立的局面。"
+      }
+    ];
+
+    let qIdx = 0, score = 0, answered = false, bestScore = null;
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function bindNext() {
+      document.getElementById("q-next").addEventListener("click", () => {
+        if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+      });
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box"; fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      document.querySelectorAll(".opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太厲害了！你已經完全掌握赤壁之戰的謀略與課文精髓！"
+        : score >= 4 ? "表現很棒！可以再到「赤壁戰術沙盤」複習一下細節喔。"
+        : "別氣餒！先到「課文精讀」與「赤壁戰術沙盤」推演一次，再來挑戰吧！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0; score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress"><span id="q-counter"></span><span id="q-score-live"></span></div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        bindNext();
+        loadQuestion();
+      });
+    }
+
+    bindNext();
+    loadQuestion();
+  </script>
+</body>
+</html>

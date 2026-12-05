@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國小六年級國語｜課文教學影片・互動網頁・學習單總覽</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --paper: #F6F1E7;
+      --paper-deep: #EAE1D0;
+      --card: #FFFDF8;
+      --ink: #1C1A17;
+      --muted: #5C554B;
+      --accent: #C83E2B;
+      --accent-soft: #F9E5E1;
+      --teal: #2C5E4F;
+      --teal-soft: #E3EFEA;
+      --line: #D4C9B4;
+      --shadow: 0 10px 28px rgba(28, 26, 23, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 62, 43, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stat-pill strong {
+      color: var(--accent);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(28, 26, 23, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .card.pending {
+      border-style: dashed;
+      background: rgba(255, 253, 248, 0.65);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lesson-no {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink);
+    }
+    .status-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .status-tag.wait {
+      background: #EFECE6;
+      color: var(--muted);
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .author {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .desc {
+      font-size: 14px;
+      color: #3A352E;
+      margin: 0 0 16px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.2px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--paper);
+    }
+    .btn.video {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.video:hover {
+      background: #AD3221;
+    }
+    .btn.web {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .btn.web:hover {
+      background: #D4E7DF;
+    }
+    .btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 880px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .close-btn {
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    video {
+      width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+    }
+    .modal-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">國小六年級國語｜教學資源整合主畫面</div>
+      <h1>課文教學影片・互動網頁・課堂學習單</h1>
+      <p class="subtitle">整合各課 6 年級教學動畫影片（MP4）、課文互動學習網頁（詞語探索／結構解析／隨堂闖關），以及可列印 A4 課堂學習單（含教師解答）。</p>
+      <div class="hero-bar">
+        <div class="stats">
+          <div class="stat-pill">已收錄課程：<strong>6</strong> 課</div>
+          <div class="stat-pill">教學影片：<strong>6</strong> 部</div>
+          <div class="stat-pill">互動網頁：<strong>6</strong> 份</div>
+          <div class="stat-pill">A4 學習單：<strong>6</strong> 份</div>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="課程篩選">
+          <button class="filter-btn active" type="button" data-filter="all">全部課程</button>
+          <button class="filter-btn" type="button" data-filter="unit712">第 7–12 課</button>
+          <button class="filter-btn" type="button" data-filter="ready">已備齊三件組</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid" id="lesson-grid">
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第七課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>明智的抉擇</h2>
+          <div class="author">作者：王溢嘉</div>
+          <p class="desc">透過燒開水與種花的比喻，理解「時間與精力有限，必須取捨聚焦」的人生智慧。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/wise-choice/renders/video.mp4" data-title="第七課〈明智的抉擇〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/wise-choice-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/wise-choice-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第八課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>飢渴好「火」伴</h2>
+          <div class="author">作者：蓋瑞‧伯森</div>
+          <p class="desc">十三歲的布萊恩墜機荒野求生，從手斧擦出的火花中重燃希望，體會觀察與不放棄的力量。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/hatchet-fire/renders/video.mp4" data-title="第八課〈飢渴好「火」伴〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/hatchet-fire-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/hatchet-fire-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第九課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>火燒連環船</h2>
+          <div class="author">改寫自羅貫中《三國演義》</div>
+          <p class="desc">孫劉聯軍以弱敵強，結合苦肉計、連環計與借東風，展現赤壁之戰的智謀與觀察力。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/chibi-fire-ships/renders/video.mp4" data-title="第九課〈火燒連環船〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/chibi-fire-ships-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/chibi-fire-ships-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第十課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>戲術</h2>
+          <div class="author">作者：清・蒲松齡《聊齋志異》</div>
+          <p class="desc">街頭藝人以無底空桶變出兩大蓆白米又瞬間清空，展現文言短篇的奇幻節奏與對比魅力。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/xishu-magic-bucket/renders/video.mp4" data-title="第十課〈戲術〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/xishu-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/xishu-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第十一課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>紀念照</h2>
+          <div class="author">作者：向田邦子（張秋明譯）</div>
+          <p class="desc">透過泛黃的全家福紀念照，重溫昔日拍照的隆重儀式感與家人之間細膩溫暖的牽絆。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/jinianzhao-photo/renders/video.mp4" data-title="第十一課〈紀念照〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/jinianzhao-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/jinianzhao-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-group="unit712 ready">
+        <div>
+          <div class="card-top">
+            <span class="lesson-no">第十二課</span>
+            <span class="status-tag">影片＋互動＋學習單</span>
+          </div>
+          <h2>少年筆耕</h2>
+          <div class="author">作者：亞米契斯</div>
+          <p class="desc">敘里奧半夜偷偷替父親抄寫訂單，即使被誤會仍默默承受，展現深厚的親情與體諒。</p>
+        </div>
+        <div class="actions">
+          <button class="btn video" type="button" data-video="videos/boy-copyist/renders/video.mp4" data-title="第十二課〈少年筆耕〉教學影片">🎬 播放教學影片</button>
+          <div class="action-row">
+            <a class="btn web" href="web/boy-copyist-interactive/index.html">🌐 互動網頁</a>
+            <a class="btn" href="web/boy-copyist-interactive/worksheet.html">📄 課堂學習單</a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      國小六年級國語教學資源總覽・點選「播放教學影片」可直接預覽或另開檔案，互動網頁與學習單皆支援離線瀏覽與列印。
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-title">教學影片</h3>
+        <button class="close-btn" id="close-modal" type="button">✕ 關閉</button>
+      </div>
+      <video id="modal-player" controls playsinline></video>
+      <div class="modal-foot">
+        <span id="modal-path"></span>
+        <a id="modal-direct" class="btn" href="#" target="_blank" rel="noopener">↗ 在新分頁開啟／下載 MP4</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#lesson-grid .card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const groups = (card.dataset.group || '').split(' ');
+          const show = filter === 'all' || groups.includes(filter);
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('video-modal');
+    const player = document.getElementById('modal-player');
+    const modalTitle = document.getElementById('modal-title');
+    const modalPath = document.getElementById('modal-path');
+    const modalDirect = document.getElementById('modal-direct');
+    const closeBtn = document.getElementById('close-modal');
+
+    document.querySelectorAll('button[data-video]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.video;
+        const title = btn.dataset.title || '教學影片';
+        modalTitle.textContent = title;
+        modalPath.textContent = src;
+        modalDirect.href = src;
+        player.src = src;
+        modal.classList.add('open');
+        player.play().catch(() => {});
+      });
+    });
+
+    function closeModal() {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      modal.classList.remove('open');
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>

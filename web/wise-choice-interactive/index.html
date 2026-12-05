@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>明智的抉擇（王溢嘉）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7; --card: #FFFDF8; --fg: #1C1A17; --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16); --accent: #C83E2B; --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43; --ok-soft: rgba(31, 110, 67, 0.11); --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg); font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65; min-height: 100vh;
+    }
+    button { font-family: inherit; cursor: pointer; color: inherit; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 64px; }
+    .hero {
+      background: var(--card); border: 1.5px solid var(--fg); border-radius: var(--radius);
+      padding: 24px 28px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;
+    }
+    .hero-tag { font-size: 0.88rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); line-height: 1.2; letter-spacing: 0.04em; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; font-weight: 700; }
+    .stat-pill span { color: var(--accent); }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 12px 14px; font-size: 1rem; font-weight: 700; text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .tab-btn:hover { border-color: var(--fg); transform: translateY(-1px); }
+    .tab-btn[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .section-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .section-title::before { content: ""; width: 8px; height: 22px; background: var(--accent); display: inline-block; }
+
+    .reading-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    @media (max-width: 860px) { .reading-grid { grid-template-columns: 1fr; } }
+    .text-passage {
+      font-size: 1.05rem; line-height: 1.98; padding: 20px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .vocab-token {
+      background: #FFF; border: 1.5px solid var(--fg); border-radius: 5px;
+      padding: 1px 7px; margin: 0 2px; font-size: inherit; font-weight: 700;
+      display: inline-block; line-height: 1.45;
+    }
+    .vocab-token:hover { border-color: var(--accent); color: var(--accent); }
+    .vocab-token[aria-pressed="true"] { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .detail-box { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 20px; align-self: start; }
+    .detail-word { font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+    .detail-badge { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border: 1px solid var(--fg); border-radius: 4px; }
+    .detail-mean { font-size: 1.12rem; font-weight: 700; }
+    .detail-note { font-size: 0.98rem; color: var(--muted); background: var(--bg); padding: 12px 14px; border-radius: 6px; border: 1px dashed var(--line); }
+
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .svg-stage {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 16px; display: flex; align-items: center; justify-content: center; min-height: 340px;
+    }
+    .goal-checks { display: grid; gap: 8px; margin-bottom: 14px; }
+    .goal-toggle {
+      text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px;
+      padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between;
+    }
+    .goal-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .lab-result { margin-top: 12px; padding: 16px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); }
+    .lab-result.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .lab-result.err { border-left-color: var(--accent); background: var(--warn-soft); }
+
+    .struct-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .struct-tabs { grid-template-columns: 1fr; } }
+    .el-btn { background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 10px; text-align: center; font-weight: 700; }
+    .el-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .struct-detail { padding: 18px 20px; background: var(--bg); border-left: 4px solid var(--accent); border-radius: 4px; font-size: 1.05rem; }
+
+    .quiz-progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; }
+    .quiz-q { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.55; }
+    .quiz-options { display: grid; gap: 10px; }
+    .opt-btn { text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; padding: 14px 18px; font-size: 1.02rem; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--fg); }
+    .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt-btn.wrong { background: var(--warn-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback-box { margin-top: 16px; padding: 16px 18px; border-radius: 6px; border-left: 4px solid var(--fg); background: var(--bg); display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+    .primary-btn { background: var(--accent); color: #FFF; border: none; border-radius: 6px; padding: 10px 18px; font-size: 0.98rem; font-weight: 700; }
+    .score-summary { text-align: center; padding: 28px 16px; }
+    .score-num { font-size: 3rem; font-weight: 800; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 第七課互動學習網</div>
+        <h1>《明智的抉擇》王溢嘉</h1>
+        <p class="hero-sub">點擊課文重點語詞、動手做「燒開水目標取捨實驗」，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文精讀與詞語</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-lab" id="tab-lab">2. 燒開水取捨實驗室</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 雙重比喻與結構</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精選段落（點擊框線詞語看解析）</h2>
+          <div class="text-passage">
+            <p>多重目標讓生活<button class="vocab-token" data-key="多采多姿" aria-pressed="false">多采多姿</button>。然而，若每個目標都想達到，<button class="vocab-token" data-key="勞心費力" aria-pressed="false">勞心</button>又費力，最後可能全都做不好。</p>
+            <p>有個少年到鄉下探望爺爺，<button class="vocab-token" data-key="興高采烈" aria-pressed="false">興高采烈</button>的告訴爺爺自己的學習計畫。接著，爺爺<button class="vocab-token" data-key="步履蹣跚" aria-pressed="false">步履蹣跚</button>的帶少年到廚房一起燒開水。少年注意到廚房內剩下的木柴很少，便將自己的<button class="vocab-token" data-key="疑慮" aria-pressed="false">疑慮</button>告訴爺爺。</p>
+            <p>爺爺<button class="vocab-token" data-key="意味深長" aria-pressed="false">意味深長</button>的看著少年：「那怎麼辦呢？」少年回道：「我們把水倒掉一半，就能用這些柴火把水燒開。」爺爺說：每個人的時間和<button class="vocab-token" data-key="才情" aria-pressed="false">才情</button>有限，目標太多就好像水壺裡裝太多的水，有限的柴火是無法將水燒開的。</p>
+            <p>種花的人在養分有限的情況下，若想花朵開得又大又美，就要摘除一些不大理想的花苞；若希望種成<button class="vocab-token" data-key="一簇" aria-pressed="false">一簇</button>繁花，得<button class="vocab-token" data-key="適時" aria-pressed="false">適時</button>修剪雜枝，才能爭取更多空間生長新芽。</p>
+            <p>俗話說：「<button class="vocab-token" data-key="貪多嚼不爛" aria-pressed="false">貪多嚼不爛</button>。」當無法<button class="vocab-token" data-key="兼顧" aria-pressed="false">兼顧</button>目標完成的質與量時，首先就必須犧牲「量」。確定目標後，再依照<button class="vocab-token" data-key="輕重緩急" aria-pressed="false">輕重緩急</button>，投入適當的時間及心力，才能做出明智的抉擇。</p>
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word" style="margin-top:8px;">請點選左側詞語</div>
+            <p class="detail-mean" style="margin-top:8px;">點擊課文中任何一個框起來的語詞，這裡就會顯示讀音、釋義與文章脈絡。</p>
+            <div class="detail-note" style="margin-top:10px;">例如：點選「步履蹣跚」或「一簇」，記住它們的正確讀音喔！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Kettle Lab -->
+    <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+      <div class="card">
+        <h2 class="section-title">燒開水取捨實驗室：有限的柴火能燒開幾個目標？</h2>
+        <div class="lab-grid">
+          <div class="svg-stage">
+            <svg width="100%" viewBox="0 0 460 320" fill="none" aria-label="燒開水與目標數量示意圖">
+              <rect x="20" y="20" width="420" height="280" rx="10" stroke="#1C1A17" stroke-width="2" fill="#FFFDF8"/>
+              <rect x="120" y="215" width="220" height="65" rx="6" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+              <path d="M230,232 Q245,250 238,266 L222,266 Q215,250 230,232 Z" fill="#C83E2B"/>
+              <text x="230" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1A17">有限的柴火（時間與才能）</text>
+              <!-- Kettle -->
+              <rect x="155" y="75" width="150" height="140" rx="16" stroke="#1C1A17" stroke-width="3" fill="#FFFDF8"/>
+              <rect id="kettle-water" x="160" y="85" width="140" height="125" rx="12" fill="rgba(200,62,43,0.18)"/>
+              <text id="kettle-lbl" x="230" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#1C1A17">已選 5 個目標（太滿！）</text>
+              <text id="kettle-status" x="230" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#C83E2B">水太多，有限柴火燒不開！</text>
+            </svg>
+          </div>
+
+          <div>
+            <p style="font-weight: 700; margin-bottom: 10px;">點選要保留的目標（試著幫少年減量到 2～3 個以內）：</p>
+            <div class="goal-checks">
+              <button class="goal-toggle" data-g="0" aria-pressed="true"><span>① 學校功課（基礎必修）</span><span>已選</span></button>
+              <button class="goal-toggle" data-g="1" aria-pressed="true"><span>② 心算班（課後進修）</span><span>已選</span></button>
+              <button class="goal-toggle" data-g="2" aria-pressed="true"><span>③ 星期六跆拳道</span><span>已選</span></button>
+              <button class="goal-toggle" data-g="3" aria-pressed="true"><span>④ 星期日學鋼琴</span><span>已選</span></button>
+              <button class="goal-toggle" data-g="4" aria-pressed="true"><span>⑤ 三個月看完自然科學叢書</span><span>已選</span></button>
+            </div>
+            <div class="lab-result err" id="lab-result">
+              <strong>實驗結果：</strong>你選了 5 個目標，水壺裝得太滿！有限的柴火根本無法把水燒開，最後可能全都做不好。試著取消 2～3 個次要目標！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Metaphors & Structure -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">議論文的雙重生活比喻：點選看拆解</h2>
+        <div class="struct-tabs">
+          <button class="el-btn" data-el="water" aria-pressed="true">比喻一：廚房燒開水</button>
+          <button class="el-btn" data-el="flower" aria-pressed="false">比喻二：養盆栽修剪</button>
+          <button class="el-btn" data-el="core" aria-pressed="false">結論：質與量的取捨</button>
+        </div>
+        <div class="struct-detail" id="el-detail"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB = {
+      "多采多姿": { badge: "成語", mean: "形容豐富多樣、充滿色彩", note: "課文一開始肯定多重目標能讓生活豐富，接著再轉折點出貪多的風險。" },
+      "勞心費力": { badge: "四字詞語", mean: "耗費許多心思與體力", note: "如果每個目標都想同時達成，精力分散，反而會讓自己疲憊不堪。" },
+      "興高采烈": { badge: "成語", mean: "興致高昂、情緒非常熱烈", note: "描寫少年滿懷雄心向爺爺報告自己排滿五項學習計畫時的得意模樣。" },
+      "步履蹣跚": { badge: "成語・讀音", mean: "走路緩慢、搖擺不穩的樣子（「蹣」讀 ㄇㄢˊ，「跚」讀 ㄕㄢ）", note: "形容年邁的爺爺走路吃力，也和後文「意味深長」的智慧長者形象相呼應。" },
+      "疑慮": { badge: "名詞", mean: "心中的懷疑與顧慮", note: "少年看到大水壺和少少的木柴時，立刻察覺燒不開水的疑慮。" },
+      "意味深長": { badge: "成語", mean: "言詞或神情含義深遠，耐人尋味", note: "爺爺故意反問「那怎麼辦呢？」，引導少年自己說出「倒掉一半水」的答案。" },
+      "才情": { badge: "名詞", mean: "才華與性情能力", note: "爺爺指出每個人的「時間和才情有限」，就如同灶裡有限的柴火。" },
+      "一簇": { badge: "量詞・讀音", mean: "聚集在一起的一叢、一堆（「簇」讀 ㄘㄨˋ）", note: "「一簇繁花」形容花朵密集盛開的樣子，需要適時修剪雜枝才能長出空間。" },
+      "適時": { badge: "副詞", mean: "在適當的時候", note: "修剪雜枝與抉擇目標一樣，都要在對的時機做出調整。" },
+      "貪多嚼不爛": { badge: "俗諺", mean: "貪圖太多反而無法消化吸收，比喻樣樣想做卻樣樣做不好", note: "本文最核心的俗諺，提醒我們寧願少而精，也不要多而亂。" },
+      "兼顧": { badge: "動詞", mean: "同時照顧到多方面", note: "當「質」與「量」無法同時兼顧時，應該優先守住品質。" },
+      "輕重緩急": { badge: "成語", mean: "事情的重要程度與急迫順序", note: "做出抉擇後，還要依事情重要與急迫的程度來分配時間與心力。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word" style="margin-top:8px;">${key}</div>
+          <p class="detail-mean" style="margin-top:8px;">釋義：${item.mean}</p>
+          <div class="detail-note" style="margin-top:10px;"><strong>閱讀線索：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    // Kettle Lab
+    const selectedGoals = [true, true, true, true, true];
+    function updateKettle() {
+      const count = selectedGoals.filter(Boolean).length;
+      const waterEl = document.getElementById("kettle-water");
+      const lbl = document.getElementById("kettle-lbl");
+      const st = document.getElementById("kettle-status");
+      const res = document.getElementById("lab-result");
+
+      const h = Math.max(20, count * 25);
+      waterEl.setAttribute("y", 210 - h);
+      waterEl.setAttribute("height", h);
+
+      if (count === 0) {
+        lbl.textContent = "水壺是空的！";
+        st.textContent = "至少要留 1～3 個最重要的目標喔！";
+        res.className = "lab-result err";
+        res.innerHTML = "<strong>提示：</strong>人生還是要有目標，請至少選擇 1 到 3 個你最重視的目標！";
+      } else if (count <= 3) {
+        lbl.textContent = `精選 ${count} 個目標`;
+        st.textContent = "水倒掉一半，有限柴火順利把水燒開了！";
+        res.className = "lab-result ok";
+        res.innerHTML = `<strong>實驗成功！</strong>你保留了 ${count} 個核心目標，就像把水倒掉一半一樣，有限的時間與才能可以集中把水燒開，維持最高品質！`;
+      } else {
+        lbl.textContent = `已選 ${count} 個目標（太滿！）`;
+        st.textContent = "水太多，有限柴火燒不開！";
+        res.className = "lab-result err";
+        res.innerHTML = `<strong>實驗失敗：</strong>你選了 ${count} 個目標，水壺裝得太滿！無法增加柴火（時間）的情況下，只能試著再減少目標的「量」。`;
+      }
+    }
+
+    document.querySelectorAll(".goal-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.g);
+        selectedGoals[idx] = !selectedGoals[idx];
+        btn.setAttribute("aria-pressed", String(selectedGoals[idx]));
+        btn.querySelector("span:last-child").textContent = selectedGoals[idx] ? "已選" : "已捨棄";
+        updateKettle();
+      });
+    });
+    updateKettle();
+
+    const STRUCT_INFO = {
+      water: "<strong>比喻一：廚房燒開水（水多柴少難燒開）</strong><br>「水壺裡的水」比喻追求目標的數量，「有限的柴火」比喻每個人的時間與才情。既然沒時間去林間撿更多柴（時間有限），就必須把水倒掉一半（減少目標的量）。",
+      flower: "<strong>比喻二：養盆栽的修剪智慧（養分有限）</strong><br>想讓花朵開得「又大又美」，就要摘除不大理想的花苞；想種成「一簇繁花」，就要適時修剪雜枝。兩者都在說明：為了達成設定的目標，必須捨棄次要部分，集中養分與空間。",
+      core: "<strong>結論：犧牲「量」，維持「質」，依「輕重緩急」分配</strong><br>俗話說「貪多嚼不爛」。當品質與數量無法兼顧時，先勇敢捨棄過多的量，再依照事情的輕重緩急投入時間與心力，這才是真正的「明智的抉擇」。"
+    };
+    document.getElementById("el-detail").innerHTML = STRUCT_INFO.water;
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = STRUCT_INFO[btn.dataset.el];
+      });
+    });
+
+    const QUESTIONS = [
+      {
+        q: "1. 在爺爺帶少年燒開水的故事中，「水壺裡的水」和「有限的柴火」分別比喻什麼？",
+        opts: [
+          "水比喻時間；柴火比喻金錢",
+          "水比喻追求目標的數量；柴火比喻每個人有限的時間與才情",
+          "水比喻體力；柴火比喻功課",
+          "水比喻大自然；柴火比喻森林"
+        ],
+        ans: 1,
+        why: "爺爺明白指出：「目標太多就好像水壺裡裝太多的水，有限的柴火（時間和才情）是無法將水燒開的。」"
+      },
+      {
+        q: "2. 為什麼少年不採納爺爺一開始「到屋後林間撿枯枝」的建議，反而提出「把水倒掉一半」？",
+        opts: [
+          "因為少年害怕屋後森林裡有野獸",
+          "因為少年發現等撿到夠用的枯枝回來，燒到一半的水早就冷了",
+          "因為少年不想幫爺爺做事",
+          "因為廚房的水壺破了一個洞"
+        ],
+        ans: 1,
+        why: "這說明「時間不等人」，在無法憑空增加時間與才能的情況下，減少目標的數量才是即時有效的辦法。"
+      },
+      {
+        q: "3. 課文第五段提到「養盆栽」的例子，如果希望花朵開得「又大又美」，應該怎麼做？",
+        opts: [
+          "把所有的花苞都留下來，越多越好",
+          "摘除一些不大理想的花苞，只保留幾個較好的吸收養分",
+          "完全不要澆水也不要曬太陽",
+          "每天一直換更大的花盆"
+        ],
+        ans: 1,
+        why: "在養分有限的情況下，摘除不大理想的花苞，才能讓保留下來的花朵吸收更多養分、開得又大又美。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈明智的抉擇〉的解說「有誤」？",
+        opts: [
+          "小晴：「貪多嚼不爛」提醒我們，目標太多反而容易每件事都做不好。",
+          "阿豪：「步履蹣跚」的「蹣」讀作 ㄇㄢˊ，形容爺爺走路緩慢搖擺不穩。",
+          "小宇：作者認為想做出明智的抉擇，當質與量無法兼顧時，應該先犧牲「品質」來保留「數量」。",
+          "小涵：確定目標後，還必須依照事情的「輕重緩急」來投入適當的時間和心力。"
+        ],
+        ans: 2,
+        why: "課文末段明確說：「當無法兼顧目標完成的質與量時，要維持或提高品質，首先就必須犧牲『量』。」不是犧牲品質喔！"
+      },
+      {
+        q: "5. 下列哪一個詞語最適合用來形容課文裡「一個個排滿才藝班和讀書計畫，最後可能全都做不好」的情況？",
+        opts: ["步履蹣跚", "貪多嚼不爛", "意味深長", "興高采烈"],
+        ans: 1,
+        why: "「貪多嚼不爛」正是形容貪圖太多目標或事物，超過自己能負擔的範圍，反而無法消化吸收、難以成功。"
+      },
+      {
+        q: "6. 六年級的小安同時想參加科展、籃球校隊、合唱團和寫作比賽，結果每天熬夜、表現都退步了。根據〈明智的抉擇〉，你會給他什麼建議？",
+        opts: [
+          "再多報名兩個社團，讓生活更忙碌",
+          "衡量自己的時間與能力，依輕重緩急先捨棄次要項目，專心把最想做好的目標完成",
+          "把所有活動全部放棄，每天在家睡覺",
+          "只參加不用練習的比賽就好"
+        ],
+        ans: 1,
+        why: "這正是本課的核心精神：衡量自身時間與才情，犧牲過多的量、保留核心目標，並依輕重緩急投入心力。"
+      }
+    ];
+
+    let qIdx = 0, score = 0, answered = false, bestScore = null;
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function bindNext() {
+      document.getElementById("q-next").addEventListener("click", () => {
+        if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+      });
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box"; fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      document.querySelectorAll(".opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太棒了！你完全學會了〈明智的抉擇〉的取捨智慧！"
+        : score >= 4 ? "表現很不錯！可以再到「燒開水取捨實驗室」複習細節喔。"
+        : "別氣餒！先到「課文精讀」與「燒開水實驗室」試試看，再來挑戰吧！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0; score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress"><span id="q-counter"></span><span id="q-score-live"></span></div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        bindNext();
+        loadQuestion();
+      });
+    }
+
+    bindNext();
+    loadQuestion();
+  </script>
+</body>
+</html>

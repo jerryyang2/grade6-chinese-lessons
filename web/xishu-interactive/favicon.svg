@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#F6F1E7"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#1C1A17" stroke-width="2.5"/>
+  <!-- Hollow bucket -->
+  <polygon points="18,16 46,16 42,46 22,46" stroke="#1C1A17" stroke-width="3" fill="#FFFDF8"/>
+  <ellipse cx="32" cy="16" rx="14" ry="4.5" stroke="#1C1A17" stroke-width="2.5" fill="#E8E0D0"/>
+  <ellipse cx="32" cy="46" rx="10" ry="3.5" stroke="#C83E2B" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+  <!-- Vermilion accent spark / rice -->
+  <circle cx="32" cy="31" r="4.5" fill="#C83E2B"/>
+</svg>

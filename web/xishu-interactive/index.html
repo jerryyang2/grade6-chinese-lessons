@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>戲術（蒲松齡）｜國小高年級國語互動學習網</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --card: #FFFDF8;
+      --fg: #1C1A17;
+      --muted: #5E584F;
+      --line: rgba(28, 26, 23, 0.16);
+      --accent: #C83E2B;
+      --accent-soft: rgba(200, 62, 43, 0.10);
+      --ok: #1F6E43;
+      --ok-soft: rgba(31, 110, 67, 0.11);
+      --warn: #A84A14;
+      --warn-soft: rgba(168, 74, 20, 0.10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(28, 26, 23, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 26, 23, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--fg);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--card);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .stat-pill span {
+      color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--fg);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Shared Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 8px;
+      height: 22px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Panel 1: Reading */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .reading-grid { grid-template-columns: 1fr; }
+    }
+
+    .text-passage {
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      line-height: 2.15;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .vocab-token {
+      background: #FFF;
+      border: 1.5px solid var(--fg);
+      border-radius: 5px;
+      padding: 2px 8px;
+      margin: 0 2px;
+      font-size: inherit;
+      font-weight: 700;
+      display: inline-block;
+      line-height: 1.45;
+      transition: all 0.12s ease;
+    }
+
+    .vocab-token:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .vocab-token[aria-pressed="true"] {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    .reading-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .toggle-btn {
+      background: var(--card);
+      border: 1.5px solid var(--fg);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .translation-box {
+      margin-top: 14px;
+      padding: 16px 20px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      font-size: 1.05rem;
+      display: none;
+    }
+
+    .translation-box.open { display: block; }
+
+    .detail-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-word {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .detail-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1px solid var(--fg);
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .detail-mean {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .detail-note {
+      font-size: 0.98rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px dashed var(--line);
+    }
+
+    /* Panel 2: Magic Stage */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-step-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    .stage-step-btn[aria-current="step"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .stage-caption {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--fg);
+      background: var(--card);
+      border-radius: 6px;
+    }
+
+    .stage-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #FFF;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Panel 3: Structure */
+    .five-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .five-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .el-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .el-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .contrast-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .contrast-cards { grid-template-columns: 1fr; }
+    }
+
+    .contrast-box {
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      background: var(--bg);
+    }
+
+    .contrast-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Panel 4: Quiz */
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .quiz-q {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 1.02rem;
+      transition: border-color 0.12s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--fg);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--warn-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 6px;
+      border-left: 4px solid var(--fg);
+      background: var(--bg);
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .feedback-box.err { border-left-color: var(--accent); background: var(--warn-soft); }
+
+    .score-summary {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .score-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">國小高年級國語 · 互動學習網</div>
+        <h1>《戲術》清・蒲松齡</h1>
+        <p class="hero-sub">點一點課文字詞、親手演一遍無底空桶魔術，再挑戰 6 關閱讀理解！</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">已探索詞語：<span id="explored-count">0</span> / 12</div>
+        <div class="stat-pill">闖關最高分：<span id="best-score">尚未作答</span></div>
+        <a class="stat-pill" href="worksheet.html" style="text-decoration:none; border-color:var(--accent); color:var(--accent);">📄 列印學習單</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="學習模組切換">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-reading" id="tab-reading">1. 課文點讀與字詞</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-stage" id="tab-stage">2. 魔術舞台模擬</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure">3. 寫作結構與對比</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz">4. 高年級闖關測驗</button>
+    </nav>
+
+    <!-- Panel 1: Interactive Reading -->
+    <section class="panel active" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading">
+      <div class="reading-grid">
+        <div class="card">
+          <h2 class="section-title">課文精讀（點擊框線詞語看注釋）</h2>
+          <div class="text-passage">
+            有桶戲者，桶<button class="vocab-token" data-key="可容升" aria-pressed="false">可容升</button>，無底，中空，<button class="vocab-token" data-key="亦如俗戲" aria-pressed="false">亦如俗戲</button>。戲人以二<button class="vocab-token" data-key="席" aria-pressed="false">席</button><button class="vocab-token" data-key="置" aria-pressed="false">置</button>街上，持一升入桶中，<button class="vocab-token" data-key="旋出" aria-pressed="false">旋出</button>，即有白米滿升。<button class="vocab-token" data-key="傾注" aria-pressed="false">傾注</button>席上，又取又傾，<button class="vocab-token" data-key="頃刻" aria-pressed="false">頃刻</button>兩席皆滿。然後<button class="vocab-token" data-key="一一量入" aria-pressed="false">一一量入</button>，<button class="vocab-token" data-key="畢" aria-pressed="false">畢</button>而<button class="vocab-token" data-key="舉之" aria-pressed="false">舉之</button>，<button class="vocab-token" data-key="猶" aria-pressed="false">猶</button>空桶。奇在多<button class="vocab-token" data-key="也" aria-pressed="false">也</button>！
+          </div>
+          <div class="reading-controls">
+            <span style="color: var(--muted); font-size: 0.92rem;">小提示：可以用鍵盤 Tab 切換詞語，按 Enter 查看解釋。</span>
+            <button class="toggle-btn" id="toggle-trans" aria-pressed="false">顯示全篇語譯</button>
+          </div>
+          <div class="translation-box" id="trans-box">
+            <strong>【白話語譯】</strong><br>
+            有個表演桶子戲法的人，他的桶子能裝進一個升，這桶子沒有底，中間是空的，就像民間戲法用的桶子一般。表演者先把兩張蓆子放在街上，拿一個升放進桶內，又很快拿出來，升裡就有滿滿的白米。他把白米倒在蓆子上，重複的舀取、傾倒，一下子，兩張蓆子就堆滿白米。然後，他把米一一舀回桶內，結束時高舉桶子，仍是原本那個空蕩蕩的桶子。能在無底的桶中，變出那麼多白米，真是奇妙哇！
+          </div>
+        </div>
+
+        <aside class="card detail-box" aria-live="polite">
+          <h2 class="section-title">詞語放大鏡</h2>
+          <div id="vocab-detail">
+            <div class="detail-badge">等待點選</div>
+            <div class="detail-word">請點選左側詞語</div>
+            <p class="detail-mean">點擊課文中任何一個框起來的文言詞語，這裡就會顯示字義、語譯與閱讀線索。</p>
+            <div class="detail-note">例如：試著點選「旋出」或「猶」，看看它們為什麼能讓魔術讀起來更有節奏感！</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Magic Stage Simulator -->
+    <section class="panel" id="panel-stage" role="tabpanel" aria-labelledby="tab-stage">
+      <div class="card">
+        <h2 class="section-title">魔術舞台模擬器：跟著表演者一步一步變魔術</h2>
+        <div class="stage-grid">
+          <div class="svg-stage">
+            <svg id="magic-svg" width="100%" viewBox="0 0 640 360" fill="none" aria-label="戲術魔術舞台示意圖">
+              <!-- Ground line -->
+              <line x1="30" y1="315" x2="610" y2="315" stroke="#1C1A17" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- Two Mats -->
+              <g id="svg-mats" opacity="0.2">
+                <rect x="310" y="286" width="130" height="28" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+                <text x="375" y="305" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="700">草蓆一</text>
+                <rect x="465" y="286" width="130" height="28" stroke="#1C1A17" stroke-width="2.5" fill="#E8DFCE"/>
+                <text x="530" y="305" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="700">草蓆二</text>
+              </g>
+              <!-- Rice Mounds on Mats -->
+              <path id="svg-mound1" d="M320,286 Q375,180 430,286 Z" fill="#FFFFFF" stroke="#1C1A17" stroke-width="2.5" opacity="0"/>
+              <path id="svg-mound2" d="M475,286 Q530,180 585,286 Z" fill="#FFFFFF" stroke="#1C1A17" stroke-width="2.5" opacity="0"/>
+              <!-- Bucket -->
+              <g id="svg-bucket" transform="translate(0,0)">
+                <polygon points="95,120 215,120 198,295 112,295" stroke="#1C1A17" stroke-width="3" fill="rgba(255,253,248,0.85)"/>
+                <ellipse cx="155" cy="120" rx="60" ry="14" stroke="#1C1A17" stroke-width="3" fill="#EDE5D5"/>
+                <ellipse cx="155" cy="295" rx="43" ry="10" stroke="#C83E2B" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+                <text x="155" y="218" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="700">無底桶</text>
+              </g>
+              <!-- Sheng -->
+              <g id="svg-sheng" transform="translate(115, 35)">
+                <polygon points="10,20 70,20 62,65 18,65" stroke="#1C1A17" stroke-width="2.5" fill="#F6F1E7"/>
+                <path id="svg-sheng-rice" d="M12,20 Q40,-4 68,20 Z" fill="#FFFFFF" stroke="#C83E2B" stroke-width="2.5" opacity="0"/>
+                <text x="40" y="48" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="700">升</text>
+              </g>
+              <!-- Stage Status Callout -->
+              <text id="svg-callout" x="320" y="42" text-anchor="middle" font-size="20" fill="#C83E2B" font-weight="700">準備道具：無底空桶與一升</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="step-list" id="stage-steps">
+              <button class="stage-step-btn" data-step="0" aria-current="step"><span>第 1 步：以二席置街上</span><span>鋪蓆</span></button>
+              <button class="stage-step-btn" data-step="1"><span>第 2 步：持一升入桶中</span><span>入桶</span></button>
+              <button class="stage-step-btn" data-step="2"><span>第 3 步：旋出，即有白米滿升</span><span>變米</span></button>
+              <button class="stage-step-btn" data-step="3"><span>第 4 步：傾注席上，又取又傾</span><span>倒米</span></button>
+              <button class="stage-step-btn" data-step="4"><span>第 5 步：頃刻兩席皆滿</span><span>滿席</span></button>
+              <button class="stage-step-btn" data-step="5"><span>第 6 步：一一量入，畢而舉之，猶空桶</span><span>反轉</span></button>
+            </div>
+            <div class="stage-caption" id="stage-caption">
+              <strong>觀察重點：</strong>表演者先在街上鋪好兩張草蓆（二席），讓大家看清楚場地，準備開始表演。
+            </div>
+            <div class="stage-nav">
+              <button class="toggle-btn" id="prev-step">上一步</button>
+              <button class="primary-btn" id="next-step">下一步</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Structure & Contrast -->
+    <section class="panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure">
+      <div class="card">
+        <h2 class="section-title">不到百字的寫作魔法：點選五大要素</h2>
+        <p style="color: var(--muted); margin-bottom: 14px;">蒲松齡只用了不到一百個字，就把整場魔術寫得活靈活現。點點看下面五個要素，看看各對應課文哪一句：</p>
+        <div class="five-grid">
+          <button class="el-btn" data-el="person" aria-pressed="true">① 人物</button>
+          <button class="el-btn" data-el="props" aria-pressed="false">② 道具</button>
+          <button class="el-btn" data-el="place" aria-pressed="false">③ 場地</button>
+          <button class="el-btn" data-el="process" aria-pressed="false">④ 過程</button>
+          <button class="el-btn" data-el="feeling" aria-pressed="false">⑤ 心得</button>
+        </div>
+        <div class="translation-box open" id="el-detail" style="margin-top: 0;">
+          <strong>① 人物 → 「有桶戲者」</strong><br>
+          文章開頭四個字立刻點明主角：一個擅長用桶子變戲法的街頭藝人，不拖泥帶水。
+        </div>
+
+        <div class="contrast-cards">
+          <div class="contrast-box">
+            <div class="contrast-big">滿</div>
+            <h3>頃刻兩席皆滿</h3>
+            <p style="color: var(--muted); margin-top: 6px;">「頃刻」強調時間極短，「滿」字把白米堆得滿滿的視覺震撼寫出來，讓觀眾驚呼連連。</p>
+          </div>
+          <div class="contrast-box" style="border-color: var(--accent);">
+            <div class="contrast-big">空</div>
+            <h3>畢而舉之，猶空桶</h3>
+            <p style="color: var(--muted); margin-top: 6px;">把兩張草蓆的米一一舀回桶子後，高舉起來依然是空的！「滿」與「空」形成最強烈的對比。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Quiz -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="card" id="quiz-container">
+        <div class="quiz-progress">
+          <span id="q-counter">第 1 題 / 共 6 題</span>
+          <span id="q-score-live">目前得分：0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- Vocab Data ---
+    const VOCAB = {
+      "可容升": { badge: "道具規格", mean: "能裝進一個「升」", note: "「升」是古代方形的量米工具。這句話交代了桶子的大小，暗示桶子並不巨大，為後文變出「兩席」白米埋下伏筆。" },
+      "亦如俗戲": { badge: "道具外觀", mean: "就像民間常見的戲法一樣", note: "「亦如」是「也像」。說明這個無底空桶看起來很普通，跟一般街頭表演沒兩樣，更顯得後來的奇蹟不可思議。" },
+      "席": { badge: "名詞・通假字", mean: "用草莖、竹片等編成的墊子（同「蓆」）", note: "表演者把兩張草蓆鋪在街上，方便觀眾清楚看見白米一升一升倒出來堆滿的過程。" },
+      "置": { badge: "動詞", mean: "擺放、放置", note: "「以二席置街上」就是把兩張草蓆鋪放在街上。" },
+      "旋出": { badge: "關鍵動詞", mean: "很快拿出來", note: "「旋」有「隨即、很快」的意思。搭配下一句「即有白米滿升」，展現表演者手法極為俐落。" },
+      "傾注": { badge: "動詞", mean: "全部倒出來", note: "把升裡滿滿的白米一口氣倒在草蓆上，動作乾脆。" },
+      "頃刻": { badge: "時間副詞", mean: "極短的時間、一下子", note: "呼應前文的「又取又傾」，讓讀者感受到時間過得飛快，轉眼兩張草蓆就堆滿了。" },
+      "一一量入": { badge: "動詞片語", mean: "一升一升重新舀回桶子內", note: "「量」在這裡當動詞，是用升去舀取計算。這句是結局反轉的前奏！" },
+      "畢": { badge: "動詞", mean: "結束、完畢", note: "指把兩張草蓆上的米全部舀回桶子這件事結束了。" },
+      "舉之": { badge: "動詞＋代詞", mean: "高舉桶子（「之」指桶子）", note: "「之」是文言文常見的代詞，這裡指代前面提到的「無底空桶」。" },
+      "猶": { badge: "副詞", mean: "依然、仍然", note: "「猶空桶」是全篇最戲劇性的轉折：那麼多米舀進去，舉起來竟然依然是個空桶！" },
+      "也": { badge: "語氣助詞", mean: "表示感嘆的語氣（相當於白話文的「啊、哇」）", note: "「奇在多也！」表達作者親眼看完表演後由衷發出的讚嘆。" }
+    };
+
+    const explored = new Set();
+    const exploredCountEl = document.getElementById("explored-count");
+    const vocabDetailEl = document.getElementById("vocab-detail");
+
+    document.querySelectorAll(".vocab-token").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        document.querySelectorAll(".vocab-token").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        explored.add(key);
+        exploredCountEl.textContent = explored.size;
+        const item = VOCAB[key];
+        vocabDetailEl.innerHTML = `
+          <div class="detail-badge">${item.badge}</div>
+          <div class="detail-word">${key}</div>
+          <div class="detail-mean">釋義：${item.mean}</div>
+          <div class="detail-note"><strong>賞析線索：</strong>${item.note}</div>
+        `;
+      });
+    });
+
+    const toggleTransBtn = document.getElementById("toggle-trans");
+    const transBox = document.getElementById("trans-box");
+    toggleTransBtn.addEventListener("click", () => {
+      const open = transBox.classList.toggle("open");
+      toggleTransBtn.setAttribute("aria-pressed", String(open));
+      toggleTransBtn.textContent = open ? "隱藏全篇語譯" : "顯示全篇語譯";
+    });
+
+    // --- Tabs ---
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+
+    // --- Magic Stage Simulator ---
+    const STAGE_DATA = [
+      {
+        callout: "第 1 步：街上鋪開兩張草蓆（以二席置街上）",
+        caption: "<strong>觀察重點：</strong>表演者先把兩張草蓆擺在街上，場地一清二楚，無底空桶也放在一旁。",
+        matsOp: 1, m1: 0, m2: 0, bucketY: 0, shengX: 115, shengY: 35, shengRice: 0
+      },
+      {
+        callout: "第 2 步：拿一個升放進無底桶裡（持一升入桶中）",
+        caption: "<strong>觀察重點：</strong>桶子大小剛好容納一個「升」，而且沒有底、中間是空的，大家心想：這怎麼可能裝米？",
+        matsOp: 1, m1: 0, m2: 0, bucketY: 0, shengX: 115, shengY: 165, shengRice: 0
+      },
+      {
+        callout: "第 3 步：很快拿出來，升裡滿是白米！（旋出，即有白米滿升）",
+        caption: "<strong>觀察重點：</strong>「旋出」代表動作極快，「即有」表示白米瞬間出現，手法非常俐落！",
+        matsOp: 1, m1: 0, m2: 0, bucketY: 0, shengX: 235, shengY: 45, shengRice: 1
+      },
+      {
+        callout: "第 4 步：把米倒在蓆子上，又取又傾！",
+        caption: "<strong>觀察重點：</strong>「傾注」是全部倒出來。表演者反覆舀取、傾倒，第一張草蓆很快堆起米山。",
+        matsOp: 1, m1: 1, m2: 0.35, bucketY: 0, shengX: 335, shengY: 85, shengRice: 1
+      },
+      {
+        callout: "第 5 步：極短時間內，兩張蓆子全都堆滿！（頃刻兩席皆滿）",
+        caption: "<strong>觀察重點：</strong>「頃刻」與「滿」展現出驚人的速度與數量——小桶子竟然變出兩大堆白米！",
+        matsOp: 1, m1: 1, m2: 1, bucketY: 0, shengX: 490, shengY: 85, shengRice: 0
+      },
+      {
+        callout: "第 6 步：米舀回桶內，高舉桶子——依然是空桶！（猶空桶）",
+        caption: "<strong>觀察重點：</strong>把兩席白米「一一量入」桶裡，結束後「舉之」，桶底仍是空的！難怪作者讚嘆「奇在多也」！",
+        matsOp: 1, m1: 0.12, m2: 0.12, bucketY: -36, shengX: 115, shengY: 35, shengRice: 0
+      }
+    ];
+
+    let curStep = 0;
+    const stepBtns = document.querySelectorAll(".stage-step-btn");
+    const prevStepBtn = document.getElementById("prev-step");
+    const nextStepBtn = document.getElementById("next-step");
+
+    function renderStage(idx) {
+      curStep = idx;
+      const d = STAGE_DATA[idx];
+      stepBtns.forEach((b, i) => b.setAttribute("aria-current", i === idx ? "step" : "false"));
+      document.getElementById("svg-mats").setAttribute("opacity", d.matsOp);
+      document.getElementById("svg-mound1").setAttribute("opacity", d.m1);
+      document.getElementById("svg-mound2").setAttribute("opacity", d.m2);
+      document.getElementById("svg-bucket").setAttribute("transform", `translate(0, ${d.bucketY})`);
+      document.getElementById("svg-sheng").setAttribute("transform", `translate(${d.shengX}, ${d.shengY})`);
+      document.getElementById("svg-sheng-rice").setAttribute("opacity", d.shengRice);
+      document.getElementById("svg-callout").textContent = d.callout;
+      document.getElementById("stage-caption").innerHTML = d.caption;
+      prevStepBtn.disabled = idx === 0;
+      nextStepBtn.disabled = idx === STAGE_DATA.length - 1;
+    }
+
+    stepBtns.forEach(b => b.addEventListener("click", () => renderStage(Number(b.dataset.step))));
+    prevStepBtn.addEventListener("click", () => { if (curStep > 0) renderStage(curStep - 1); });
+    nextStepBtn.addEventListener("click", () => { if (curStep < STAGE_DATA.length - 1) renderStage(curStep + 1); });
+    renderStage(0);
+
+    // --- Structure Five Elements ---
+    const EL_INFO = {
+      person: "<strong>① 人物 → 「有桶戲者」</strong><br>文章開頭四個字立刻點明主角：一個擅長用桶子變戲法的街頭藝人，不拖泥帶水。",
+      props: "<strong>② 道具 → 「桶可容升，無底，中空，亦如俗戲」＋「一升、二席」</strong><br>先寫清楚桶子「無底、中空」且大小只能「容升」，讓觀眾確認沒有夾層機關，後面才顯得神奇。",
+      place: "<strong>③ 場地 → 「置街上」</strong><br>在開放的街道上表演，周圍人來人往都能看清楚，更增加魔術紀實的可信度。",
+      process: "<strong>④ 過程 → 「入桶 → 旋出 → 滿升 → 傾注 → 又取又傾 → 皆滿 → 一一量入 → 舉之」</strong><br>用一連串短促的動詞推進節奏，讀起來就像親眼看到魔術師俐落的雙手在動。",
+      feeling: "<strong>⑤ 心得 → 「奇在多也！」</strong><br>最後四個字點出全場戲法最驚人的核心：無底桶變法或許常見，但能在極短時間變出「這麼多」米，才真正厲害！"
+    };
+
+    document.querySelectorAll(".el-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".el-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("el-detail").innerHTML = EL_INFO[btn.dataset.el];
+      });
+    });
+
+    // --- Quiz ---
+    const QUESTIONS = [
+      {
+        q: "1. 課文〈戲術〉中：「持一升入桶中，旋出，即有白米滿升。」請問「旋出」是什麼意思？",
+        opts: ["把桶子旋轉一圈再倒出來", "很快地把升從桶裡拿出來", "把米粒一顆一顆挑出來", "慢慢地等白米滿出來"],
+        ans: 1,
+        why: "「旋」在文言文裡常當「隨即、很快」解釋。「旋出」是指很快把升拿出來，搭配「即有白米滿升」展現魔術師手法俐落。"
+      },
+      {
+        q: "2. 為什麼作者一開頭要特別強調桶子「可容升，無底，中空」？",
+        opts: ["為了說明這個桶子已經壞掉了", "為了告訴觀眾桶子很小而且沒有機關夾層，凸顯後文變出大量白米的神奇", "為了表示表演者買不起有底的新桶子", "為了提醒觀眾不要把升掉到地上"],
+        ans: 1,
+        why: "先交代「桶可容升」（空間不大）、「無底、中空」（不可能藏米），後面卻能變出堆滿兩張草蓆的白米，才能形成強烈反差。"
+      },
+      {
+        q: "3. 課文最後說「畢而舉之，猶空桶」，這句話裡的「之」和「猶」分別代表什麼？",
+        opts: ["「之」指白米；「猶」是「好像」", "「之」指草蓆；「猶」是「突然」", "「之」指桶子；「猶」是「依然」", "「之」指表演者；「猶」是「已經」"],
+        ans: 2,
+        why: "「舉之」是高舉那個桶子（「之」代指桶子）；「猶空桶」是「依然是個空桶」，與前面「兩席皆滿」形成鮮明對比。"
+      },
+      {
+        q: "4. 下列哪一位同學對〈戲術〉課文的解說「有誤」？",
+        opts: [
+          "小晴：「傾注席上」的「傾注」，是指把升裡的白米全部倒在草蓆上。",
+          "阿豪：「頃刻兩席皆滿」的「頃刻」，是指經過了整整一個下午。",
+          "小宇：「奇在多也」的「也」，用來表達作者驚嘆的語氣。",
+          "小涵：這篇文章不到一百字，卻把人物、道具、場地、過程與心得都寫清楚了。"
+        ],
+        ans: 1,
+        why: "「頃刻」是指「極短的時間、一下子」，並不是一個下午。正因為時間極短就讓兩張草蓆都堆滿米，才顯得不可思議！"
+      },
+      {
+        q: "5. 關於〈戲術〉的寫作手法，作者主要透過哪兩個字的「對比」來製造戲劇效果？",
+        opts: ["「街」與「桶」", "「俗」與「奇」", "「滿」與「空」", "「取」與「舉」"],
+        ans: 2,
+        why: "前文寫「頃刻兩席皆【滿】」，結尾卻寫「畢而舉之，猶【空】桶」，「滿」與「空」的強烈對比是這篇短文最精彩的設計。"
+      },
+      {
+        q: "6. 如果你想模仿蒲松齡〈戲術〉的寫法，用短小精煉的文字記錄一場魔術表演，下列哪個做法最符合本課學到的秘訣？",
+        opts: [
+          "多用連串短促的動詞寫出動作節奏，並安排前後「對比」與最後一句感嘆點題",
+          "把魔術師的身世背景和衣服顏色寫滿三百字，再開始寫魔術",
+          "直接把魔術的秘密機關先在第一句破梗告訴讀者",
+          "只寫觀眾拍手的樣子，完全不交代道具和場地"
+        ],
+        ans: 0,
+        why: "〈戲術〉的三大秘訣正是：不到百字交代五要素、用短句動詞營造緊湊節奏、用強烈對比與結尾點題（「奇在多也」）收束。"
+      }
+    ];
+
+    let qIdx = 0;
+    let score = 0;
+    let answered = false;
+    let bestScore = null;
+
+    const qContainer = document.getElementById("quiz-container");
+    const bestScoreEl = document.getElementById("best-score");
+
+    function loadQuestion() {
+      answered = false;
+      const item = QUESTIONS[qIdx];
+      document.getElementById("q-counter").textContent = `第 ${qIdx + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-text").textContent = item.q;
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback-box";
+      fb.innerHTML = "";
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = qIdx === QUESTIONS.length - 1 ? "查看總成績" : "下一題";
+
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.addEventListener("click", () => handleAnswer(i, b));
+        optsEl.appendChild(b);
+      });
+    }
+
+    function handleAnswer(chosen, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[qIdx];
+      const allBtns = document.querySelectorAll(".opt-btn");
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("q-feedback");
+      if (chosen === item.ans) {
+        score += 1;
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>答對了！</strong> ${item.why}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback-box show err";
+        fb.innerHTML = `<strong>再想一下喔！</strong>正確答案是 <strong>${String.fromCharCode(65 + item.ans)}</strong>。${item.why}`;
+      }
+      document.getElementById("q-score-live").textContent = `目前得分：${score}`;
+      document.getElementById("q-next").style.display = "inline-block";
+    }
+
+    document.getElementById("q-next").addEventListener("click", () => {
+      if (qIdx < QUESTIONS.length - 1) {
+        qIdx += 1;
+        loadQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    function showSummary() {
+      if (bestScore === null || score > bestScore) bestScore = score;
+      bestScoreEl.textContent = `${bestScore} / ${QUESTIONS.length}`;
+      const msg = score === 6 ? "太棒了！你已經完全掌握〈戲術〉的字義與寫作精髓！"
+        : score >= 4 ? "表現很不錯！可以再回到「課文點讀」複習一下容易混淆的字詞喔。"
+        : "別氣餒！建議先玩一遍「魔術舞台模擬」，再來挑戰一次！";
+      qContainer.innerHTML = `
+        <div class="score-summary">
+          <div style="font-size: 1.1rem; color: var(--muted); margin-bottom: 8px;">闖關完成</div>
+          <div class="score-num">${score} / ${QUESTIONS.length} 題</div>
+          <p style="font-size: 1.15rem; margin: 16px 0 24px;">${msg}</p>
+          <button class="primary-btn" id="restart-quiz">重新挑戰一次</button>
+        </div>
+      `;
+      document.getElementById("restart-quiz").addEventListener("click", () => {
+        qIdx = 0;
+        score = 0;
+        qContainer.innerHTML = `
+          <div class="quiz-progress">
+            <span id="q-counter"></span>
+            <span id="q-score-live"></span>
+          </div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="feedback-box" id="q-feedback" aria-live="polite"></div>
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="primary-btn" id="q-next" style="display: none;">下一題</button>
+          </div>
+        `;
+        document.getElementById("q-next").addEventListener("click", () => {
+          if (qIdx < QUESTIONS.length - 1) { qIdx += 1; loadQuestion(); } else { showSummary(); }
+        });
+        loadQuestion();
+      });
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
